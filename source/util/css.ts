@@ -13,11 +13,11 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
     if (definition instanceof Color) {
       const color = definition;
       const colorArray = [color.srgb.r * 255, color.srgb.g * 255, color.srgb.b * 255];
-      varCss.push(`--glob-color-${toKebabCase(scheme)}: ${colorArray.join(", ")};`);
+      varCss.push(`--glob-color-${toKebabCase(scheme)}: rgb(${colorArray.join(", ")});`);
     } else {
       for (const [level, color] of Object.entries(definition)) {
         const colorArray = [color.srgb.r * 255, color.srgb.g * 255, color.srgb.b * 255];
-        varCss.push(`--glob-color-${toKebabCase(scheme)}-${level}: ${colorArray.join(", ")};`);
+        varCss.push(`--glob-color-${toKebabCase(scheme)}-${level}: rgb(${colorArray.join(", ")});`);
       }
     }
   }

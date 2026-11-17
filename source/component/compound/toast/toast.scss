@@ -8,10 +8,8 @@
     --background-color: #{single-color("white")};
     --border-color: #{leveled-color("gray", 1)};
     --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
-    @include schemify using ($scheme) {
-      --supplement-text-color: #{leveled-color("gray", 5)};
-      --icon-color: #{leveled-color($scheme, 5)};
-    }
+    --supplement-text-color: #{leveled-color("gray", 5)};
+    --icon-color: #{leveled-color("scheme", 5)};
   }
 }
 

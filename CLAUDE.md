@@ -59,7 +59,8 @@ Node のバージョンは Volta で 20.18.0 に固定。
   キーは camelCase で渡すと kebab-case に変換される。
   SCSS 側では `&[data-variant="solid"]` のようにこの属性でスタイルを出し分ける。
 - 色は `LeveledColorScheme` (`source/module/color`) を使い、`scheme` prop として受け取る。
-  SCSS 側は `function.scss` の `schemify`, `leveled-color`, `theme` ミックスインでテーマ・スキームを展開する。
+  SCSS 側は `function.scss` の `leveled-color`, `theme` でテーマ・スキームを展開する。
+  要素に `data-scheme` 属性を付けると、`root.scss` で定義されたグローバルな `--glob-color-scheme-(0…9)` が設定されるので、`leveled-color("scheme", n)` でスキームに応じた色を参照できる。
 - インポートは原則として `/source/...` の絶対エイリアスを使う (相対パスの `../../` は避ける)。
   ただし、**同一コンポーネント内は `./` 相対パスを用いる**。
 

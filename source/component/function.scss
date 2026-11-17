@@ -5,17 +5,17 @@
 
 @function leveled-color($scheme, $level, $alpha: null) {
   @if $alpha != null {
-    @return rgb(var(#{"--glob-color-" + $scheme + "-" + $level}), $alpha);
+    @return color-mix(in srgb, var(#{"--glob-color-" + $scheme + "-" + $level}), transparent calc((1 - #{$alpha}) * 100%));
   } @else {
-    @return rgb(var(#{"--glob-color-" + $scheme + "-" + $level}));
+    @return var(#{"--glob-color-" + $scheme + "-" + $level});
   }
 }
 
 @function single-color($scheme, $alpha: null) {
   @if $alpha != null {
-    @return rgb(var(#{"--glob-color-" + $scheme}), $alpha);
+    @return color-mix(in srgb, var(#{"--glob-color-" + $scheme}), transparent calc((1 - #{$alpha}) * 100%));
   } @else {
-    @return rgb(var(#{"--glob-color-" + $scheme}));
+    @return var(#{"--glob-color-" + $scheme});
   }
 }
 
@@ -47,14 +47,6 @@
 @mixin device($device) {
   html[data-device="#{$device}"] & {
     @content;
-  }
-}
-
-@mixin schemify {
-  @each $scheme in "primary", "secondary", "blue", "red", "green", "yellow", "purple", "cyan", "orange", "gray" {
-    &[data-scheme="#{$scheme}"] {
-      @content($scheme);
-    }
   }
 }
 

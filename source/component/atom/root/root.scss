@@ -47,8 +47,22 @@ body {
   background-color: var(--background-color);
   background-image: var(--glob-noise-background-image);
   box-shadow: var(--glob-stain-shadow-setting) var(--stain-color);
-  * {
-    scrollbar-color: var(--scrollbar-color) transparent;
-    scrollbar-width: thin;
+}
+
+body * {
+  scrollbar-color: var(--scrollbar-color) transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  @each $level in "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" {
+    --glob-color-scheme-#{$level}: #{leveled-color("primary", $level)};
+  }
+}
+@each $scheme in "primary", "secondary", "blue", "red", "green", "yellow", "purple", "cyan", "orange", "gray" {
+  body *[data-scheme="#{$scheme}"] {
+    @each $level in "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" {
+      --glob-color-scheme-#{$level}: #{leveled-color($scheme, $level)};
+    }
   }
 }

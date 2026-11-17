@@ -6,44 +6,38 @@
 .root {
   @include control-group-vars;
   @include theme("light") {
-    @include schemify using ($scheme) {
-      &[data-variant="solid"] {
-        --text-color: #{single-color("white")};
-        --border-color: #{leveled-color($scheme, 6)};
-        --hover-border-color: #{leveled-color($scheme, 7)};
-        --background-color: #{leveled-color($scheme, 5)};
-        --hover-background-color: #{leveled-color($scheme, 6)};
-        --background-gradient-color: #{single-color("black", 0.1)};
-      }
-      &[data-variant="light"] {
-        --text-color: #{leveled-color($scheme, 5)};
-        --border-color: #{leveled-color($scheme, 3)};
-        --hover-border-color: #{leveled-color($scheme, 3)};
-        --background-color: #{single-color("white")};
-        --hover-background-color: #{leveled-color($scheme, 0)};
-        --background-gradient-color: #{leveled-color($scheme, 5, 0.1)};
-      }
-      --box-shadow-color: #{leveled-color($scheme, 5, 0.2)};
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
+    &[data-variant="solid"] {
+      --text-color: #{single-color("white")};
+      --border-color: #{leveled-color("scheme", 6)};
+      --hover-border-color: #{leveled-color("scheme", 7)};
+      --background-color: #{leveled-color("scheme", 5)};
+      --hover-background-color: #{leveled-color("scheme", 6)};
+      --background-gradient-color: #{single-color("black", 0.1)};
     }
+    &[data-variant="light"] {
+      --text-color: #{leveled-color("scheme", 5)};
+      --border-color: #{leveled-color("scheme", 3)};
+      --hover-border-color: #{leveled-color("scheme", 3)};
+      --background-color: #{single-color("white")};
+      --hover-background-color: #{leveled-color("scheme", 0)};
+      --background-gradient-color: #{leveled-color("scheme", 5, 0.1)};
+    }
+    --box-shadow-color: #{leveled-color("scheme", 5, 0.2)};
+    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
   }
 }
 
 .root-text {
   @include theme("light") {
-    @include schemify using ($scheme) {
-      --text-color: #{leveled-color($scheme, 5)};
-      --hover-text-color: #{leveled-color($scheme, 6)};
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
-    }
+    --text-color: #{leveled-color("scheme", 5)};
+    --hover-text-color: #{leveled-color("scheme", 6)};
+    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
   }
 }
 
 .root-unstyled {
   @include theme("light") {
-    @include schemify using ($scheme) {
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
-    }
+    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
   }
 }
 

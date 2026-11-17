@@ -48,7 +48,7 @@ export const Root = create(
 
     return (
       <Fragment>
-        <Helmet>
+        <Helmet key="var-css">
           <style>{colorDefinitionsVarCss}</style>
           <style>{styleDefinitionsVarCss}</style>
         </Helmet>

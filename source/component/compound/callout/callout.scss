@@ -5,11 +5,9 @@
 
 .root {
   @include theme("light") {
-    @include schemify using ($scheme) {
-      --border-color: #{leveled-color($scheme, 1)};
-      --background-color: #{leveled-color($scheme, 0)};
-      --icon-color: #{leveled-color($scheme, 5)};
-    }
+    --border-color: #{leveled-color("scheme", 1)};
+    --background-color: #{leveled-color("scheme", 0)};
+    --icon-color: #{leveled-color("scheme", 5)};
   }
 }
 

@@ -6,10 +6,8 @@
 
 .root {
   @include theme("light") {
-    @include schemify using ($scheme) {
-      --background-color: #{leveled-color($scheme, 5)};
-      --indicator-background-color: #{leveled-color($scheme, 5, 0.7)};
-    }
+    --background-color: #{leveled-color("scheme", 5)};
+    --indicator-background-color: #{leveled-color("scheme", 5, 0.7)};
   }
 }
 
