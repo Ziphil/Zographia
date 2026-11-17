@@ -28,7 +28,6 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
 export function getStyleDefinitionsVarCss(definitions: StyleDefinitions, device: Device): string {
   const varCss = [];
   varCss.push(`--glob-font-family-main: ${definitions.fontFamily.main};`);
-  varCss.push(`--glob-font-family-bold: ${definitions.fontFamily.bold};`);
   varCss.push(`--glob-font-family-monospace: ${definitions.fontFamily.monospace};`);
   varCss.push(`--glob-font-size: ${resolveResponsiveValue(definitions.fontSize, device)};`);
   varCss.push(`--glob-page-horizontal-padding: ${resolveResponsiveValue(definitions.pageHorizontalPadding, device)};`);

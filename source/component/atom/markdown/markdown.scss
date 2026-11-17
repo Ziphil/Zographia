@@ -85,8 +85,8 @@
 }
 
 .inner:not([data-unstyled~="h2"]) :is(h1, h2) {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--heading-text-color);
   margin-block-end: calc(1zu - extrusion(var(--line-height)) * (1 - 4 / 6));
   &:not(:first-child) {
@@ -95,8 +95,8 @@
 }
 
 .inner:not([data-unstyled~="h3"]) :is(h3, h4, h5, h6) {
-  @include bold-font;
   font-size: 5zu;
+  font-weight: bold;
   color: var(--heading-text-color);
   margin-block-end: calc(1zu - extrusion(var(--line-height)) * (1 - 4 / 5));
   &:not(:first-child) {

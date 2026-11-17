@@ -28,11 +28,11 @@
 }
 
 .root {
-  @include normal-font;
   min-width: calc(1lh + 0.5zu * 2);
   padding-block: 0.5zu;
-  padding-inline: var(--padding-inline); 
+  padding-inline: var(--padding-inline);
   font-size: var(--font-size);
+  font-weight: normal;
   line-height: 1;
   color: var(--text-color);
   background-color: var(--background-color);

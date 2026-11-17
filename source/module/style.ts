@@ -12,6 +12,5 @@ export type PartialStyleDefinitions = Partial<StyleDefinitions>;
 
 export type FontFamilyStyleDefinition = {
   main: string,
-  bold: string,
   monospace: string
 };

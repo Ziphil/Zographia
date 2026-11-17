@@ -24,7 +24,7 @@
     border: solid 1zx var(--border-color);
   }
   &[data-current] {
-    @include bold-font;
+    font-weight: bold;
     border: solid 1zx var(--border-color);
   }
   &:hover:not(:disabled) {

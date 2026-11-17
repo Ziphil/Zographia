@@ -50,16 +50,6 @@
   }
 }
 
-@mixin normal-font {
-  font-family: var(--glob-font-family);
-  font-weight: normal;
-}
-
-@mixin bold-font {
-  font-family: var(--glob-font-family-bold);
-  font-weight: bold;
-}
-
 @mixin line-height($line-height, $additional-margin: 0em) {
   line-height: $line-height;
   &::before {

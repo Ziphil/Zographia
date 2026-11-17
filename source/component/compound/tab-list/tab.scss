@@ -52,7 +52,7 @@
 }
 
 .active {
-  @include bold-font;
+  font-weight: bold;
   color: var(--text-color);
   grid-area: 1 / 1;
   transition: 0.1s opacity;
