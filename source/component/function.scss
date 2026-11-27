@@ -4,7 +4,7 @@
 
 
 @function global($name) {
-  @return var(#{"--glob-" + $name});
+  @return var(#{"--zog-" + $name});
 }
 
 @function leveled-color($scheme, $level) {

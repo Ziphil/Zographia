@@ -13,11 +13,11 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
     if (definition instanceof Color) {
       const color = definition;
       const colorString = color.to("srgb").toString({format: "hex", collapse: false});
-      varCss.push(`--glob-color-${toKebabCase(scheme)}: ${colorString};`);
+      varCss.push(`--zog-color-${toKebabCase(scheme)}: ${colorString};`);
     } else {
       for (const [level, color] of Object.entries(definition)) {
         const colorString = color.to("srgb").toString({format: "hex", collapse: false});
-        varCss.push(`--glob-color-${toKebabCase(scheme)}-${level}: ${colorString};`);
+        varCss.push(`--zog-color-${toKebabCase(scheme)}-${level}: ${colorString};`);
       }
     }
   }
@@ -27,10 +27,10 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
 
 export function getStyleDefinitionsVarCss(definitions: StyleDefinitions, device: Device): string {
   const varCss = [];
-  varCss.push(`--glob-font-family-main: ${definitions.fontFamily.main};`);
-  varCss.push(`--glob-font-family-monospace: ${definitions.fontFamily.monospace};`);
-  varCss.push(`--glob-font-size: ${resolveResponsiveValue(definitions.fontSize, device)};`);
-  varCss.push(`--glob-page-horizontal-padding: ${resolveResponsiveValue(definitions.pageHorizontalPadding, device)};`);
+  varCss.push(`--zog-font-family-main: ${definitions.fontFamily.main};`);
+  varCss.push(`--zog-font-family-monospace: ${definitions.fontFamily.monospace};`);
+  varCss.push(`--zog-font-size: ${resolveResponsiveValue(definitions.fontSize, device)};`);
+  varCss.push(`--zog-page-horizontal-padding: ${resolveResponsiveValue(definitions.pageHorizontalPadding, device)};`);
   const css = `:root {\n${varCss.join("\n")}\n}`;
   return css;
 }
