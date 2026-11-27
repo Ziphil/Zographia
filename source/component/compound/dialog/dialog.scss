@@ -14,7 +14,7 @@
     --pane-padding-inline: 6zu;
     --footer-padding-block: 3zu;
     --overlay-padding-block-end: 6zu;
-    --overlay-padding-inline: var(--glob-page-horizontal-padding);
+    --overlay-padding-inline: #{global("page-horizontal-padding")};
   }
   &[data-height="full"] {
     --pane-height: 100%;
@@ -24,12 +24,12 @@
       --pane-padding-inline: 8zu;
       --footer-padding-block: 3zu;
       --overlay-padding-block-end: 6zu;
-      --overlay-padding-inline: var(--glob-page-horizontal-padding);
+      --overlay-padding-inline: #{global("page-horizontal-padding")};
     }
     @include device("mobile") {
       --pane-max-width: 100%;
       --pane-padding-block: 8zu;
-      --pane-padding-inline: var(--glob-page-horizontal-padding);
+      --pane-padding-inline: #{global("page-horizontal-padding")};
       --footer-padding-block: 3zu;
       --overlay-padding-block-end: 0zu;
       --overlay-padding-inline: 0zu;

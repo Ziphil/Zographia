@@ -3,12 +3,16 @@
 @use "sass:math" as *;
 
 
+@function global($name) {
+  @return var(#{"--glob-" + $name});
+}
+
 @function leveled-color($scheme, $level) {
-  @return var(#{"--glob-color-" + $scheme + "-" + $level});
+  @return global("color-" + $scheme + "-" + $level);
 }
 
 @function single-color($scheme) {
-  @return var(#{"--glob-color-" + $scheme});
+  @return global("color-" + $scheme);
 }
 
 @function alpha($color, $alpha) {
@@ -16,11 +20,11 @@
 }
 
 @function zu($value) {
-  @return div($value * 4, 16) * 1rem;
+  @return #{div($value * 4, 16) * 1rem};
 }
 
 @function zx($value) {
-  @return div($value * 1, 16) * 1rem;
+  @return #{div($value * 1, 16) * 1rem};
 }
 
 @function extrusion($line-height) {
@@ -90,18 +94,18 @@
 }
 
 @mixin control-group-vars {
-  --left-border-radius: #{var(--glob-border-radius)};
-  --right-border-radius: #{var(--glob-border-radius)};
+  --left-border-radius: #{global("border-radius")};
+  --right-border-radius: #{global("border-radius")};
   --right-border-width: #{zx(1)};
   :global(.control-group) >& {
     &:first-child {
-      --left-border-radius: #{var(--glob-border-radius)};
+      --left-border-radius: #{global("border-radius")};
     }
     &:not(:first-child) {
       --left-border-radius: #{zu(0)};
     }
     &:last-child {
-      --right-border-radius: #{var(--glob-border-radius)};
+      --right-border-radius: #{global("border-radius")};
     }
     &:not(:last-child) {
       --right-border-radius: #{zu(0)};

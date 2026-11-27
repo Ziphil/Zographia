@@ -23,7 +23,7 @@
       --background-gradient-color: #{alpha(leveled-color("scheme", 5), 0.1)};
     }
     --box-shadow-color: #{alpha(leveled-color("scheme", 5), 0.2)};
-    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
+    --focus-color: #{alpha(leveled-color("scheme", 5), global("focus-alpha"))};
   }
 }
 
@@ -31,13 +31,13 @@
   @include theme("light") {
     --text-color: #{leveled-color("scheme", 5)};
     --hover-text-color: #{leveled-color("scheme", 6)};
-    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
+    --focus-color: #{alpha(leveled-color("scheme", 5), global("focus-alpha"))};
   }
 }
 
 .root-unstyled {
   @include theme("light") {
-    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
+    --focus-color: #{alpha(leveled-color("scheme", 5), global("focus-alpha"))};
   }
 }
 
@@ -49,7 +49,7 @@
   background-color: var(--background-color);
   background-image: linear-gradient(to bottom, transparent, var(--background-gradient-color));
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: global("box-shadow-setting") var(--box-shadow-color);
   line-height: 1;
   text-align: center;
   display: inline-block;
@@ -68,7 +68,7 @@
   }
   &:disabled,
   &[data-loading] {
-    box-shadow: var(--glob-box-shadow-setting) transparent;
+    box-shadow: global("box-shadow-setting") transparent;
     opacity: 0.5;
     cursor: inherit;
   }
@@ -76,7 +76,7 @@
 
 .root-text {
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   text-decoration-line: underline;
   display: inline;
   position: relative;
@@ -136,7 +136,7 @@
 .loading {
   inset: 0zu;
   background-color: var(--background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   align-items: center;
   justify-content: center;
   display: none;

@@ -9,30 +9,30 @@
     &:not([data-error]) {
       --border-color: #{leveled-color("gray", 3)};
       --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-      --focus-color: #{alpha(leveled-color("primary", 5), var(--glob-focus-alpha))};
+      --focus-color: #{alpha(leveled-color("primary", 5), global("focus-alpha"))};
       --focus-border-color: #{leveled-color("primary", 5)};
     }
     &[data-error] {
       --border-color: #{leveled-color("red", 3)};
       --box-shadow-color: #{alpha(leveled-color("red", 5), 0.2)};
-      --focus-color: #{alpha(leveled-color("red", 5), var(--glob-focus-alpha))};
+      --focus-color: #{alpha(leveled-color("red", 5), global("focus-alpha"))};
       --focus-border-color: #{leveled-color("red", 5)};
     }
   }
   &[data-font-family="main"] {
-    --line-height: var(--glob-line-height);
+    --line-height: #{global("line-height")};
   }
   &[data-font-family="monospace"] {
-    --line-height: var(--glob-line-height-narrow);
+    --line-height: #{global("line-height-narrow")};
   }
 }
 
 .root {
   font-size: 4zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: inset var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: inset global("box-shadow-setting") var(--box-shadow-color);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -57,7 +57,7 @@
   order: 10;
   &[data-font-family="monospace"] {
     font-size: 3.5zu;
-    font-family: var(--glob-font-family-monospace);
+    font-family: global("font-family-monospace");
     font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
     white-space: pre;
   }

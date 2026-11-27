@@ -8,8 +8,8 @@
   font-size: 6zu;
   color: var(--icon-color);
   background-color: var(--border-color);
-  border-start-start-radius: var(--glob-border-radius);
-  border-end-start-radius: var(--glob-border-radius);
+  border-start-start-radius: global("border-radius");
+  border-end-start-radius: global("border-radius");
   display: flex;
   align-items: center;
   justify-content: center;

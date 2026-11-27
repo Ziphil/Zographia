@@ -14,10 +14,10 @@
 
 .root {
   background-color: var(--background-color);
-  background-image: var(--glob-noise-background-image);
+  background-image: global("noise-background-image");
   border: solid 1zx var(--border-color);
-  border-radius: var(--glob-border-radius);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color), var(--glob-stain-shadow-setting) var(--stain-color);
+  border-radius: global("border-radius");
+  box-shadow: global("box-shadow-setting") var(--box-shadow-color), global("stain-shadow-setting") var(--stain-color);
   &[data-padding="normal"] {
     padding-block: 3zu;
     padding-inline: 3zu;

@@ -8,7 +8,7 @@
     &:not([data-selected]) {
       --text-color: #{leveled-color("gray", 5)};
       --highlight-color: #{leveled-color("gray", 1)};
-      --focus-color: #{alpha(leveled-color("gray", 5), var(--glob-focus-alpha))};
+      --focus-color: #{alpha(leveled-color("gray", 5), global("focus-alpha"))};
     }
     &[data-selected] {
       --text-color: var(--selected-text-color);
@@ -20,8 +20,8 @@
 
 .root {
   padding-block-end: 2zu;
-  border-start-start-radius: var(--glob-border-radius);
-  border-start-end-radius: var(--glob-border-radius);
+  border-start-start-radius: global("border-radius");
+  border-start-end-radius: global("border-radius");
   border-block-end: solid 1zu transparent;
   display: grid;
   align-items: center;

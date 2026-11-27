@@ -4,7 +4,7 @@
 
 
 .root {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: global("blank-gap");
   color: var(--close-color);
   flex: 0 0 auto;
   cursor: pointer;

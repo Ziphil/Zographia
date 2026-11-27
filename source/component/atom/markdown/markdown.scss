@@ -10,8 +10,8 @@
     --block-background-color: #{leveled-color("gray", 1)};
     --table-border-color: #{leveled-color("gray", 1)};
     --blockquote-border-color: #{leveled-color("gray", 1)};
-    --line-height: #{var(--glob-line-height)};
-    --pre-line-height: #{var(--glob-line-height-narrow)};
+    --line-height: #{global("line-height")};
+    --pre-line-height: #{global("line-height-narrow")};
   }
   &[data-compact] {
     --row-gap: 2zu;
@@ -62,12 +62,12 @@
 .inner:not([data-unstyled~="code"]) code {
   padding-inline: 1zu;
   font-size: 3.5zu;
-  font-family: var(--glob-font-family-monospace);
+  font-family: global("font-family-monospace");
   font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
   white-space: pre;
   text-autospace: no-autospace;
   background-color: var(--block-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
 }
 
 .inner:not([data-unstyled~="img"]) img {
@@ -128,13 +128,13 @@
   padding-block: calc(2zu - extrusion(var(--pre-line-height)));
   padding-inline: 2zu;
   font-size: 3.5zu;
-  font-family: var(--glob-font-family-monospace);
+  font-family: global("font-family-monospace");
   font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
   white-space: pre;
   text-autospace: no-autospace;
   line-height: var(--pre-line-height);
   background-color: var(--block-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   overflow-x: auto;
   >code {
     font-size: inherit;
@@ -147,7 +147,7 @@
 }
 
 .inner:not([data-unstyled~="table"]) table {
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   border-spacing: 0zu;
   border-collapse: separate;
   align-self: center;
@@ -175,17 +175,17 @@
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:first-child {
-  border-start-start-radius: var(--glob-border-radius);
+  border-start-start-radius: global("border-radius");
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:last-child {
-  border-start-end-radius: var(--glob-border-radius);
+  border-start-end-radius: global("border-radius");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:first-child {
-  border-end-start-radius: var(--glob-border-radius);
+  border-end-start-radius: global("border-radius");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:last-child {
-  border-end-end-radius: var(--glob-border-radius);
+  border-end-end-radius: global("border-radius");
 }

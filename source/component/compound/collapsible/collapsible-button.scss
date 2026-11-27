@@ -20,9 +20,9 @@
 
 .icon {
   &[data-position="left"] {
-    margin-inline-end: var(--glob-blank-gap);
+    margin-inline-end: global("blank-gap");
   }
   &[data-position="right"] {
-    margin-inline-start: var(--glob-blank-gap);
+    margin-inline-start: global("blank-gap");
   }
 }

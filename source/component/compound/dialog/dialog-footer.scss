@@ -13,11 +13,11 @@
   padding-block: var(--footer-padding-block);
   padding-inline: var(--pane-padding-inline);
   column-gap: 3zu;
-  border-bottom-left-radius: var(--glob-border-radius);
-  border-bottom-right-radius: var(--glob-border-radius);
+  border-bottom-left-radius: global("border-radius");
+  border-bottom-right-radius: global("border-radius");
   border-block-start: solid 1zx var(--border-color);
   background-color: var(--footer-background-color);
-  background-image: var(--glob-noise-background-image);
+  background-image: global("noise-background-image");
   display: flex;
   align-items: center;
   justify-content: flex-start;

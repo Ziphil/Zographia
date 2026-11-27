@@ -19,10 +19,10 @@
   padding-inline-end: 3zu;
   padding-inline-start: 5zu;
   column-gap: 3zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: global("box-shadow-setting") var(--box-shadow-color);
   display: flex;
   box-sizing: border-box;
   position: relative;
@@ -32,8 +32,8 @@
     inset-block-end: 0zx;
     inset-inline-start: -1zx;
     inline-size: 2zu;
-    border-start-start-radius: var(--glob-border-radius);
-    border-end-start-radius: var(--glob-border-radius);
+    border-start-start-radius: global("border-radius");
+    border-end-start-radius: global("border-radius");
     background-color: var(--icon-color);
     flex: 0 0 auto;
     content: "";

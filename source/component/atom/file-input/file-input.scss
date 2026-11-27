@@ -10,14 +10,14 @@
     &:not([data-error]) {
       --border-color: #{leveled-color("gray", 3)};
       --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-      --focus-color: #{alpha(leveled-color("primary", 5), var(--glob-focus-alpha))};
+      --focus-color: #{alpha(leveled-color("primary", 5), global("focus-alpha"))};
       --focus-border-color: #{leveled-color("primary", 5)};
       --builtin-addon-color: #{leveled-color("gray", 5)};
     }
     &[data-error] {
       --border-color: #{leveled-color("red", 3)};
       --box-shadow-color: #{alpha(leveled-color("red", 5), 0.2)};
-      --focus-color: #{alpha(leveled-color("red", 5), var(--glob-focus-alpha))};
+      --focus-color: #{alpha(leveled-color("red", 5), global("focus-alpha"))};
       --focus-border-color: #{leveled-color("red", 5)};
       --builtin-addon-color: #{leveled-color("red", 5)};
     }
@@ -33,7 +33,7 @@
   font-size: 4zu;
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: inset var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: inset global("box-shadow-setting") var(--box-shadow-color);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -54,7 +54,7 @@
 }
 
 .builtin-addon {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: global("blank-gap");
   color: var(--builtin-addon-color);
   flex: 0 0 auto;
   order: 20;

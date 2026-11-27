@@ -7,7 +7,7 @@
   padding-inline: 2zu;
   padding-block: 1.5zu;
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   line-height: 1;
   display: flex;
   align-items: center;

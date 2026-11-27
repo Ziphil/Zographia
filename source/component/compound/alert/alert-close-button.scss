@@ -7,7 +7,7 @@
   @include theme("light") {
     --text-color: #{single-color("white")};
     --hover-text-color: #{leveled-color("primary", 0)};
-    --focus-color: #{alpha(single-color("white"), var(--glob-focus-alpha))};
+    --focus-color: #{alpha(single-color("white"), global("focus-alpha"))};
   }
 }
 
@@ -16,7 +16,7 @@
   inset-block-start: -6zu;
   font-size: 4zu;
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: global("border-radius");
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,5 +32,5 @@
 }
 
 .icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: global("blank-gap");
 }
