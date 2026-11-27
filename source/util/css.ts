@@ -12,12 +12,12 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
   for (const [scheme, definition] of Object.entries(definitions)) {
     if (definition instanceof Color) {
       const color = definition;
-      const colorArray = [color.srgb.r * 255, color.srgb.g * 255, color.srgb.b * 255];
-      varCss.push(`--glob-color-${toKebabCase(scheme)}: rgb(${colorArray.join(", ")});`);
+      const colorString = color.to("srgb").toString({format: "hex", collapse: false});
+      varCss.push(`--glob-color-${toKebabCase(scheme)}: ${colorString};`);
     } else {
       for (const [level, color] of Object.entries(definition)) {
-        const colorArray = [color.srgb.r * 255, color.srgb.g * 255, color.srgb.b * 255];
-        varCss.push(`--glob-color-${toKebabCase(scheme)}-${level}: rgb(${colorArray.join(", ")});`);
+        const colorString = color.to("srgb").toString({format: "hex", collapse: false});
+        varCss.push(`--glob-color-${toKebabCase(scheme)}-${level}: ${colorString};`);
       }
     }
   }
