@@ -3,20 +3,16 @@
 @use "sass:math" as *;
 
 
-@function leveled-color($scheme, $level, $alpha: null) {
-  @if $alpha != null {
-    @return color-mix(in srgb, var(#{"--glob-color-" + $scheme + "-" + $level}), transparent calc((1 - #{$alpha}) * 100%));
-  } @else {
-    @return var(#{"--glob-color-" + $scheme + "-" + $level});
-  }
+@function leveled-color($scheme, $level) {
+  @return var(#{"--glob-color-" + $scheme + "-" + $level});
 }
 
-@function single-color($scheme, $alpha: null) {
-  @if $alpha != null {
-    @return color-mix(in srgb, var(#{"--glob-color-" + $scheme}), transparent calc((1 - #{$alpha}) * 100%));
-  } @else {
-    @return var(#{"--glob-color-" + $scheme});
-  }
+@function single-color($scheme) {
+  @return var(#{"--glob-color-" + $scheme});
+}
+
+@function alpha($color, $alpha) {
+  @return color-mix(in srgb, #{$color}, transparent calc((1 - #{$alpha}) * 100%));
 }
 
 @function zu($value) {

@@ -7,7 +7,7 @@
   @include theme("light") {
     --text-color: #{single-color("white")};
     --hover-text-color: #{leveled-color("primary", 0)};
-    --focus-color: #{single-color("white", var(--glob-focus-alpha))};
+    --focus-color: #{alpha(single-color("white"), var(--glob-focus-alpha))};
   }
 }
 

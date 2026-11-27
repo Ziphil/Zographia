@@ -12,7 +12,7 @@
       --hover-border-color: #{leveled-color("scheme", 7)};
       --background-color: #{leveled-color("scheme", 5)};
       --hover-background-color: #{leveled-color("scheme", 6)};
-      --background-gradient-color: #{single-color("black", 0.1)};
+      --background-gradient-color: #{alpha(single-color("black"), 0.1)};
     }
     &[data-variant="light"] {
       --text-color: #{leveled-color("scheme", 5)};
@@ -20,10 +20,10 @@
       --hover-border-color: #{leveled-color("scheme", 3)};
       --background-color: #{single-color("white")};
       --hover-background-color: #{leveled-color("scheme", 0)};
-      --background-gradient-color: #{leveled-color("scheme", 5, 0.1)};
+      --background-gradient-color: #{alpha(leveled-color("scheme", 5), 0.1)};
     }
-    --box-shadow-color: #{leveled-color("scheme", 5, 0.2)};
-    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
+    --box-shadow-color: #{alpha(leveled-color("scheme", 5), 0.2)};
+    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
   }
 }
 
@@ -31,13 +31,13 @@
   @include theme("light") {
     --text-color: #{leveled-color("scheme", 5)};
     --hover-text-color: #{leveled-color("scheme", 6)};
-    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
+    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
   }
 }
 
 .root-unstyled {
   @include theme("light") {
-    --focus-color: #{leveled-color("scheme", 5, var(--glob-focus-alpha))};
+    --focus-color: #{alpha(leveled-color("scheme", 5), var(--glob-focus-alpha))};
   }
 }
 

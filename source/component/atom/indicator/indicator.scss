@@ -7,7 +7,7 @@
 .root {
   @include theme("light") {
     --background-color: #{leveled-color("scheme", 5)};
-    --indicator-background-color: #{leveled-color("scheme", 5, 0.7)};
+    --indicator-background-color: #{alpha(leveled-color("scheme", 5), 0.7)};
   }
 }
 

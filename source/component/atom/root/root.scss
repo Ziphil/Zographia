@@ -31,13 +31,13 @@ body {
   @include theme("light") {
     --text-color: #{single-color("text-light")};
     --background-color: #{single-color("background-light")};
-    --stain-color: #{single-color("stain-light", 0.1)};
+    --stain-color: #{alpha(single-color("stain-light"), 0.1)};
     --scrollbar-color: #{leveled-color("gray", 5)};
   }
   @include theme("dark") {
     --text-color: #{single-color("text-dark")};
     --background-color: #{single-color("background-dark")};
-    --stain-color: #{single-color("stain-dark", 0.2)};
+    --stain-color: #{alpha(single-color("stain-dark"), 0.2)};
     --scrollbar-color: #{leveled-color("gray", 5)};
   }
 }

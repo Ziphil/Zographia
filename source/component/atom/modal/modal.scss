@@ -5,7 +5,7 @@
 
 .root {
   @include theme("light") {
-    --background-color: #{single-color("black", 0.5)};
+    --background-color: #{alpha(single-color("black"), 0.5)};
   }
 }
 
