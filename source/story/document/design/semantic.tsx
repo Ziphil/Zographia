@@ -3,7 +3,7 @@
 import {CSSProperties, Fragment, ReactElement, useEffect, useState} from "react";
 
 
-export const SEMANTIC_COLOR_DESCRIPTIONS = {
+const DESCRIPTIONS = {
   "background": "ページ全体の背景。1 枚のページのような大きめのパネル (`Alert`, `Dialog` 等) の背景にも使う。",
   "overlay": "モーダルの背後に敷く暗幕。",
   "surface-panel": "小さめのパネル (`Card`, `Menu`, `Popover`, `Toast` 等) の背景。",
@@ -65,10 +65,10 @@ const CATEGORY_TITLES = {
   other: "その他"
 } as Record<SemanticColorCategory, string>;
 
-export const SEMANTIC_COLOR_CATEGORIES = ["background", "surface", "text", "border", "shadow", "shade", "stain", "ring", "other"] as const;
-export type SemanticColorCategory = (typeof SEMANTIC_COLOR_CATEGORIES)[number];
+const SEMANTIC_COLOR_CATEGORIES = ["background", "surface", "text", "border", "shadow", "shade", "stain", "ring", "other"] as const;
+type SemanticColorCategory = (typeof SEMANTIC_COLOR_CATEGORIES)[number];
 
-export type SemanticColorSpec = {
+type SemanticColorSpec = {
   name: string,
   category: SemanticColorCategory,
   schemeDependent: boolean
@@ -117,7 +117,7 @@ const SemanticColorRow = function ({
 }): ReactElement {
 
   const call = (spec.schemeDependent) ? `leveled-color("scheme", "${spec.name.replace(/^scheme-/, "")}")` : `single-color("${spec.name}")`;
-  const description = SEMANTIC_COLOR_DESCRIPTIONS[spec.name];
+  const description = DESCRIPTIONS[spec.name];
 
   return (
     <tr>
