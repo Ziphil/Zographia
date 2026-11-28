@@ -48,7 +48,7 @@
     background-color: var(--hover-background-color);
     border-color: var(--hover-border-color);
   }
-  &:active {
+  &:active:not(:disabled, [data-loading]) {
     background-image: linear-gradient(to bottom, var(--background-gradient-color), transparent);
   }
   &:focus-visible {
