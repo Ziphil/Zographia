@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --footer-background-color: #{single-color("white")};
-  }
+  --footer-background-color: #{single-color("surface-panel")};
   &[data-height="fit"] {
     --pane-max-width: 160zu;
     --pane-height: auto;

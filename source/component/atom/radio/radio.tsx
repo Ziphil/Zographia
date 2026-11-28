@@ -54,7 +54,7 @@ export const Radio = createWithRef(
     }, [value, groupSpec, onSet, onChange]);
 
     return (
-      <div styleName="root" className={className} {...data({error})}>
+      <div styleName="root" className={className} {...data({error, scheme: (error) ? "red" : "primary"})}>
         <input
           styleName="input"
           type="radio"

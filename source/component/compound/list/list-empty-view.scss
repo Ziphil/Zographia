@@ -4,10 +4,8 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("gray", 5)};
-    --border-color: #{leveled-color("gray", 1)};
-  }
+  --text-color: #{single-color("text-muted")};
+  --border-color: #{single-color("border")};
 }
 
 .root {

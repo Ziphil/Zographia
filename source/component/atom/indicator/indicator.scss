@@ -5,10 +5,8 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{leveled-color("scheme", 5)};
-    --indicator-background-color: #{alpha(leveled-color("scheme", 5), 0.7)};
-  }
+  --background-color: #{leveled-color("scheme", "surface-solid")};
+  --indicator-background-color: #{alpha(leveled-color("scheme", "surface-solid"), 0.75)};
 }
 
 .root {

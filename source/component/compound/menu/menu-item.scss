@@ -4,19 +4,16 @@
 
 
 .root {
-  @include theme("light") {
-    &:not([data-scheme]) {
-      --text-color: #{single-color("text-light")};
-      --icon-color: #{leveled-color("gray", 5)};
-      --background-color: #{single-color("white")};
-      --focus-background-color: #{leveled-color("gray", 0)};
-    }
-    &[data-scheme] {
-      --text-color: #{leveled-color("scheme", 5)};
-      --icon-color: #{leveled-color("scheme", 5)};
-      --background-color: #{single-color("white")};
-      --focus-background-color: #{leveled-color("scheme", 0)};
-    }
+  --background-color: #{single-color("surface-panel")};
+  &:not([data-scheme]) {
+    --text-color: #{single-color("text")};
+    --icon-color: #{single-color("text-muted")};
+    --focus-background-color: #{single-color("surface-panel-hover")};
+  }
+  &[data-scheme] {
+    --text-color: #{leveled-color("scheme", "text")};
+    --icon-color: #{leveled-color("scheme", "text")};
+    --focus-background-color: #{leveled-color("scheme", "surface-panel-hover")};
   }
 }
 

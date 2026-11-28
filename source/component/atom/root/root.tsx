@@ -15,6 +15,7 @@ import {getColorDefinitionsVarCss, getStyleDefinitionsVarCss} from "/source/util
 
 
 require("./reset.scss");
+require("./semantic.scss");
 require("simplebar-react/dist/simplebar.min.css");
 
 

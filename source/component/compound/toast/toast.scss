@@ -4,13 +4,11 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("white")};
-    --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-    --supplement-text-color: #{leveled-color("gray", 5)};
-    --icon-color: #{leveled-color("scheme", 5)};
-  }
+  --background-color: #{single-color("surface-panel")};
+  --border-color: #{single-color("border")};
+  --box-shadow-color: #{single-color("shadow")};
+  --supplement-text-color: #{single-color("text-muted")};
+  --icon-color: #{leveled-color("scheme", "text")};
 }
 
 .root {

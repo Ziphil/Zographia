@@ -1,0 +1,82 @@
+@charset "utf-8";
+
+@use "/source/component/function.scss" as *;
+
+
+body,
+body *[data-scheme] {
+  @include theme("light") {
+    // 全体背景
+    --zog-color-background: #{single-color("background-light")};
+    --zog-color-overlay: #{alpha(single-color("black"), 0.5)};
+    // 背景 (surface)
+    --zog-color-surface-panel: #{single-color("white")};
+    --zog-color-surface-panel-hover: #{leveled-color("gray", 0)};
+    --zog-color-surface-control: #{single-color("white")};
+    --zog-color-scheme-surface-solid: #{leveled-color("scheme", 5)};
+    --zog-color-scheme-surface-solid-hover: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-surface-light: #{single-color("white")};
+    --zog-color-scheme-surface-light-hover: #{leveled-color("scheme", 0)};
+    --zog-color-scheme-surface-soft: #{leveled-color("scheme", 1)};
+    --zog-color-scheme-surface-panel-hover: #{leveled-color("scheme", 0)};
+    --zog-color-scheme-surface-subtle: #{leveled-color("scheme", 0)};
+    // テキスト (text)
+    --zog-color-text: #{single-color("text-light")};
+    --zog-color-text-muted: #{leveled-color("gray", 5)};
+    --zog-color-text-muted-hover: #{leveled-color("gray", 6)};
+    --zog-color-text-label: #{leveled-color("gray", 7)};
+    --zog-color-text-error: #{leveled-color("red", 5)};
+    --zog-color-text-error-hover: #{leveled-color("red", 6)};
+    --zog-color-text-overlay: #{single-color("white")};
+    --zog-color-text-overlay-hover: #{leveled-color("primary", 0)};
+    --zog-color-text-heading: #{leveled-color("primary", 5)};
+    --zog-color-text-heading-secondary: #{leveled-color("secondary", 5)};
+    --zog-color-scheme-text: #{leveled-color("scheme", 5)};
+    --zog-color-scheme-text-solid: #{single-color("white")};
+    --zog-color-scheme-text-light: #{leveled-color("scheme", 5)};
+    --zog-color-scheme-text-light-hover: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-text-soft: #{single-color("text-light")};
+    // 罫線 (border)
+    --zog-color-border: #{leveled-color("gray", 1)};
+    --zog-color-border-control: #{leveled-color("gray", 3)};
+    --zog-color-border-control-error: #{leveled-color("red", 3)};
+    --zog-color-border-control-focus: #{leveled-color("primary", 5)};
+    --zog-color-border-control-error-focus: #{leveled-color("red", 5)};
+    --zog-color-border-selected: #{leveled-color("primary", 3)};
+    --zog-color-scrollbar: #{leveled-color("gray", 5)};
+    --zog-color-scheme-border-solid: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-border-solid-hover: #{leveled-color("scheme", 7)};
+    --zog-color-scheme-border-light: #{leveled-color("scheme", 3)};
+    --zog-color-scheme-border-light-hover: #{leveled-color("scheme", 3)};
+    --zog-color-scheme-border-subtle: #{leveled-color("scheme", 1)};
+    --zog-color-scheme-border-strong: #{leveled-color("scheme", 5)};
+    // 影 (shadow)
+    --zog-color-shadow: #{alpha(leveled-color("gray", 5), 0.2)};
+    --zog-color-shadow-error: #{alpha(leveled-color("red", 5), 0.2)};
+    --zog-color-scheme-shadow: #{alpha(leveled-color("scheme", 5), 0.2)};
+    // 陰影 (shade)
+    --zog-color-scheme-shade-solid: #{alpha(single-color("black"), 0.1)};
+    --zog-color-scheme-shade-light: #{alpha(leveled-color("scheme", 5), 0.1)};
+    // 背景エフェクト (stain)
+    --zog-color-stain: #{alpha(single-color("stain-light"), 0.1)};
+    // フォーカスリング (focus-ring)
+    --zog-color-focus-ring: #{alpha(single-color("background-dark"), 0.75)};
+    --zog-color-focus-ring-overlay: #{alpha(single-color("white"), 0.75)};
+  }
+}
+
+body,
+body *[data-scheme] {
+  @include theme("dark") {
+    // 全体背景
+    --zog-color-background: #{single-color("background-dark")};
+    --zog-color-overlay: #{alpha(single-color("black"), 0.5)};
+    // テキスト (text)
+    --zog-color-text: #{single-color("text-dark")};
+    // 背景エフェクト (stain)
+    --zog-color-stain: #{alpha(single-color("stain-dark"), 0.2)};
+    // フォーカスリング (focus-ring)
+    --zog-color-focus-ring: #{alpha(single-color("white"), 0.75)};
+    --zog-color-focus-ring-overlay: #{alpha(single-color("white"), 0.75)};
+  }
+}

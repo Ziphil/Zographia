@@ -4,14 +4,8 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("background-light")};
-    --stain-color: #{alpha(single-color("stain-light"), 0.1)};
-  }
-  @include theme("dark") {
-    --background-color: #{single-color("background-dark")}; 
-    --stain-color: #{alpha(single-color("stain-dark"), 0.2)};
-  }
+  --background-color: #{single-color("background")};
+  --stain-color: #{single-color("stain")};
 }
 
 .root {

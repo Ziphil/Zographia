@@ -4,15 +4,13 @@
 
 
 .root {
-  @include theme("light") {
-    --heading-text-color: #{leveled-color("primary", 5)};
-    --marker-color: #{leveled-color("gray", 5)};
-    --block-background-color: #{leveled-color("gray", 1)};
-    --table-border-color: #{leveled-color("gray", 1)};
-    --blockquote-border-color: #{leveled-color("gray", 1)};
-    --line-height: #{global("line-height")};
-    --pre-line-height: #{global("line-height-narrow")};
-  }
+  --heading-text-color: #{single-color("text-heading")};
+  --marker-color: #{single-color("text-muted")};
+  --block-background-color: #{single-color("border")};
+  --table-border-color: #{single-color("border")};
+  --blockquote-border-color: #{single-color("border")};
+  --line-height: #{global("line-height")};
+  --pre-line-height: #{global("line-height-narrow")};
   &[data-compact] {
     --row-gap: 2zu;
   }

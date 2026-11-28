@@ -10,7 +10,6 @@
   --zog-stain-shadow-setting: inset 0zx 0zx 16zx;
   --zog-floating-shadow-setting: 0zx 2zx 8zx;
   --zog-blank-gap: #{div(5, 16)}em;
-  --zog-focus-alpha: 0.3;
   --zog-line-height: #{1 + div(4, 8)};
   --zog-line-height-narrow: #{1 + div(3, 8)};
   --zog-line-height-narrowest: #{1 + div(2, 8)};
@@ -28,29 +27,14 @@ html {
 }
 
 body {
-  @include theme("light") {
-    --text-color: #{single-color("text-light")};
-    --background-color: #{single-color("background-light")};
-    --stain-color: #{alpha(single-color("stain-light"), 0.1)};
-    --scrollbar-color: #{leveled-color("gray", 5)};
-  }
-  @include theme("dark") {
-    --text-color: #{single-color("text-dark")};
-    --background-color: #{single-color("background-dark")};
-    --stain-color: #{alpha(single-color("stain-dark"), 0.2)};
-    --scrollbar-color: #{leveled-color("gray", 5)};
-  }
-}
-
-body {
-  color: var(--text-color);
-  background-color: var(--background-color);
+  color: single-color("text");
+  background-color: single-color("background");
   background-image: global("noise-background-image");
-  box-shadow: global("stain-shadow-setting") var(--stain-color);
+  box-shadow: global("stain-shadow-setting") single-color("stain");
 }
 
 body * {
-  scrollbar-color: var(--scrollbar-color) transparent;
+  scrollbar-color: single-color("scrollbar") transparent;
   scrollbar-width: thin;
 }
 

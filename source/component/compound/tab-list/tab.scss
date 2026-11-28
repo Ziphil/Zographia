@@ -4,17 +4,14 @@
 
 
 .root {
-  @include theme("light") {
-    &:not([data-selected]) {
-      --text-color: #{leveled-color("gray", 5)};
-      --highlight-color: #{leveled-color("gray", 1)};
-      --focus-color: #{alpha(leveled-color("gray", 5), global("focus-alpha"))};
-    }
-    &[data-selected] {
-      --text-color: var(--selected-text-color);
-      --highlight-color: var(--selected-highlight-color);
-      --focus-color: var(--selected-focus-color);
-    }
+  --focus-color: #{single-color("focus-ring")};
+  &:not([data-selected]) {
+    --text-color: #{single-color("text-muted")};
+    --highlight-color: #{single-color("border")};
+  }
+  &[data-selected] {
+    --text-color: var(--selected-text-color);
+    --highlight-color: var(--selected-highlight-color);
   }
 }
 
@@ -37,6 +34,7 @@
   }
   &:focus-visible {
     outline: solid 2zx var(--focus-color);
+    outline-offset: 1zx;
   }
 }
 

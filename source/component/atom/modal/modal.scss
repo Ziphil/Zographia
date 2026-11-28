@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{alpha(single-color("black"), 0.5)};
-  }
+  --background-color: #{single-color("overlay")};
 }
 
 .root {

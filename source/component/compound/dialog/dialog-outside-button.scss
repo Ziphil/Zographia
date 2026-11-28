@@ -4,11 +4,9 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{single-color("white")};
-    --hover-text-color: #{leveled-color("primary", 0)};
-    --focus-color: #{alpha(single-color("white"), global("focus-alpha"))};
-  }
+  --text-color: #{single-color("text-overlay")};
+  --hover-text-color: #{single-color("text-overlay-hover")};
+  --focus-color: #{single-color("focus-ring-overlay")};
 }
 
 .root {
@@ -22,5 +20,6 @@
   }
   &:focus-visible {
     outline: solid 2zx var(--focus-color);
+    outline-offset: 1zx;
   }
 }

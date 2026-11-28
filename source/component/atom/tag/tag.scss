@@ -5,17 +5,15 @@
 
 
 .root {
-  @include theme("light") {
-    &[data-variant="solid"] {
-      --text-color: #{single-color("white")};
-      --background-color: #{leveled-color("scheme", 5)};
-      --close-color: #{leveled-color("scheme", 2)};
-    }
-    &[data-variant="light"] {
-      --text-color: #{single-color("text-light")};
-      --background-color: #{leveled-color("scheme", 1)};
-      --close-color: #{leveled-color("scheme", 4)};
-    }
+  &[data-variant="solid"] {
+    --text-color: #{leveled-color("scheme", "text-solid")};
+    --background-color: #{leveled-color("scheme", "surface-solid")};
+    --close-color: #{leveled-color("scheme", 2)};
+  }
+  &[data-variant="light"] {
+    --text-color: #{leveled-color("scheme", "text-soft")};
+    --background-color: #{leveled-color("scheme", "surface-soft")};
+    --close-color: #{leveled-color("scheme", 4)};
   }
 }
 

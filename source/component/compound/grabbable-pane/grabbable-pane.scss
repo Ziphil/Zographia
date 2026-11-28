@@ -4,16 +4,14 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("background-light")};
-    --grip-container-background-color: #{single-color("white")};
-    --border-color: #{leveled-color("gray", 1)};
-    --grip-color: #{leveled-color("gray", 5)};
-    --button-text-color: #{leveled-color("gray", 5)};
-    --hover-button-text-color: #{leveled-color("gray", 6)};
-    --focus-color: #{alpha(leveled-color("gray", 5), global("focus-alpha"))};
-    --floating-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-  }
+  --background-color: #{single-color("background")};
+  --grip-container-background-color: #{single-color("surface-panel")};
+  --border-color: #{single-color("border")};
+  --grip-color: #{single-color("text-muted")};
+  --button-text-color: #{single-color("text-muted")};
+  --hover-button-text-color: #{single-color("text-muted-hover")};
+  --focus-color: #{single-color("focus-ring")};
+  --floating-shadow-color: #{single-color("shadow")};
 }
 
 .root {

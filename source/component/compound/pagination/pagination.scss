@@ -4,13 +4,10 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("gray", 5)};
-    --hover-text-color: #{leveled-color("gray", 6)};
-    --highlight-background-color: #{leveled-color("gray", 0)};
-    --border-color: #{leveled-color("gray", 1)};
-    --focus-color: #{alpha(leveled-color("gray", 5), global("focus-alpha"))};
-  }
+  --text-color: #{single-color("text-muted")};
+  --hover-text-color: #{single-color("text-muted-hover")};
+  --border-color: #{single-color("border")};
+  --focus-color: #{single-color("focus-ring")};
 }
 
 .root {

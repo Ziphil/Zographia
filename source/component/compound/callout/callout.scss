@@ -4,11 +4,9 @@
 
 
 .root {
-  @include theme("light") {
-    --border-color: #{leveled-color("scheme", 1)};
-    --background-color: #{leveled-color("scheme", 0)};
-    --icon-color: #{leveled-color("scheme", 5)};
-  }
+  --border-color: #{leveled-color("scheme", "border-subtle")};
+  --background-color: #{leveled-color("scheme", "surface-subtle")};
+  --icon-color: #{leveled-color("scheme", "text")};
 }
 
 .root {

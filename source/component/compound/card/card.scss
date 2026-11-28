@@ -4,12 +4,10 @@
 
 
 .root {
-  @include theme("light") {
-    --border-color: #{leveled-color("gray", 1)};
-    --background-color: #{single-color("white")};
-    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-    --stain-color: #{alpha(single-color("stain-light"), 0.05)};
-  }
+  --border-color: #{single-color("border")};
+  --background-color: #{single-color("surface-panel")};
+  --box-shadow-color: #{single-color("shadow")};
+  --stain-color: #{alpha(single-color("stain"), 0.5)};
 }
 
 .root {

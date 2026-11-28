@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("secondary", 5)};
-  }
+  --text-color: #{single-color("text-heading-secondary")};
 }
 
 .root {
