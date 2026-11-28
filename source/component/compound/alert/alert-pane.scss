@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 120zu;
   background-color: var(--background-color);
-  background-image: global("noise-background-image");
+  background-image: background-image("noise");
   box-shadow: shadow-setting("stain") var(--stain-color);
   border-radius: border-radius("normal");
   display: flex;

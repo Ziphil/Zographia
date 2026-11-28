@@ -71,7 +71,7 @@
 
 .builtin-addon {
   margin-inline-end: 2zu;
-  margin-inline-start: calc(-2zu + global("blank-gap"));
+  margin-inline-start: calc(-2zu + space("blank"));
   color: var(--builtin-addon-color);
   flex: 0 0 auto;
   order: 20;

@@ -12,7 +12,7 @@
 
 .root {
   background-color: var(--background-color);
-  background-image: global("noise-background-image");
+  background-image: background-image("noise");
   border: solid 1zx var(--border-color);
   border-radius: border-radius("normal");
   box-shadow: shadow-setting("box") var(--box-shadow-color), shadow-setting("stain") var(--stain-color);

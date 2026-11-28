@@ -50,7 +50,7 @@
 }
 
 .builtin-addon {
-  margin-inline-start: global("blank-gap");
+  margin-inline-start: space("blank");
   color: var(--builtin-addon-color);
   flex: 0 0 auto;
   order: 20;

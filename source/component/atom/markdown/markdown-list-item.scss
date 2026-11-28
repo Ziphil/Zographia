@@ -4,7 +4,7 @@
 
 
 :global(.markdown-inner):not([data-unstyled~="li"]) .root {
-  column-gap: global("blank-gap");
+  column-gap: space("blank");
   list-style: none;
   display: flex;
   align-items: baseline;

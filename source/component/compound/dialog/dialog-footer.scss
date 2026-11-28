@@ -15,7 +15,7 @@
   border-end-end-radius: border-radius("normal");
   border-block-start: solid 1zx var(--border-color);
   background-color: var(--footer-background-color);
-  background-image: global("noise-background-image");
+  background-image: background-image("noise");
   display: flex;
   align-items: center;
   justify-content: flex-start;
