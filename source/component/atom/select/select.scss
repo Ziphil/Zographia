@@ -26,7 +26,7 @@
   font-size: 4zu;
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: inset global("box-shadow-setting") var(--box-shadow-color);
+  box-shadow: inset shadow-setting("box") var(--box-shadow-color);
   display: flex;
   &:focus-within,
   &[data-menu-focus] {

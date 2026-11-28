@@ -37,7 +37,7 @@
   background-color: var(--background-color);
   background-image: linear-gradient(to bottom, transparent, var(--background-gradient-color));
   border: solid 1zx var(--border-color);
-  box-shadow: global("box-shadow-setting") var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   line-height: 1;
   text-align: center;
   display: inline-block;
@@ -57,7 +57,7 @@
   }
   &:disabled,
   &[data-loading] {
-    box-shadow: global("box-shadow-setting") transparent;
+    box-shadow: shadow-setting("box") transparent;
     opacity: 0.5;
     cursor: inherit;
   }

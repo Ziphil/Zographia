@@ -15,7 +15,7 @@
   background-image: global("noise-background-image");
   border: solid 1zx var(--border-color);
   border-radius: global("border-radius");
-  box-shadow: global("box-shadow-setting") var(--box-shadow-color), global("stain-shadow-setting") var(--stain-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color), shadow-setting("stain") var(--stain-color);
   &[data-padding="normal"] {
     padding-block: 3zu;
     padding-inline: 3zu;

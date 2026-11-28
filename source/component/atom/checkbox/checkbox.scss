@@ -45,7 +45,7 @@
   background-color: var(--background-color);
   border: solid 1px var(--border-color);
   border-radius: global("border-radius");
-  box-shadow: inset global("box-shadow-setting") var(--box-shadow-color);
+  box-shadow: inset shadow-setting("box") var(--box-shadow-color);
   line-height: 1;
   box-sizing: border-box;
   display: flex;

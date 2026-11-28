@@ -15,6 +15,10 @@
   @return global("color-" + $scheme);
 }
 
+@function shadow-setting($kind) {
+  @return global("shadow-setting-" + $kind);
+}
+
 @function line-height($kind) {
   @return global("line-height-" + $kind);
 }
