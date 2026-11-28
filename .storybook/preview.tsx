@@ -2,11 +2,23 @@
 
 import {Preview} from "@storybook/react";
 import {Title, Subtitle, Description, Controls, Stories, ArgsTable} from "@storybook/blocks";
+import {GLOBALS_UPDATED, SET_GLOBALS} from "@storybook/core-events";
+import {addons} from "@storybook/preview-api";
 import React, {Fragment, ReactElement, createElement, useEffect, useState} from "react"
 import {Root} from "../source/component"
 import {useChangeLocale} from "../source/hook/locale";
 import {useChangeTheme} from "../source/hook/theme";
 
+
+const channel = addons.getChannel();
+channel.on(SET_GLOBALS, ({globals}) => applyTheme(globals.theme));
+channel.on(GLOBALS_UPDATED, ({globals}) => applyTheme(globals.theme));
+
+function applyTheme(theme: string | undefined): void {
+  const actualTheme = theme ?? "light";
+  document.documentElement.dataset.theme = actualTheme;
+  localStorage.setItem("zp-theme", actualTheme);
+}
 
 export const preview = {
   parameters: {

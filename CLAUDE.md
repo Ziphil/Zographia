@@ -58,9 +58,9 @@ Node のバージョンは Volta で 20.18.0 に固定。
 - **`data-*` / `aria-*` 属性は `source/module/data.ts` の `data()`, `aria()` ヘルパーで生成する**。
   キーは camelCase で渡すと kebab-case に変換される。
   SCSS 側では `&[data-variant="solid"]` のようにこの属性でスタイルを出し分ける。
-- 色は `LeveledColorScheme` (`source/module/color`) を使い、`scheme` prop として受け取る。
-  SCSS 側は `function.scss` の `leveled-color`, `theme` でテーマ・スキームを展開する。
-  要素に `data-scheme` 属性を付けると、`root.scss` で定義されたグローバルな `--glob-color-scheme-(0…9)` が設定されるので、`leveled-color("scheme", n)` でスキームに応じた色を参照できる。
+- スキームは `LeveledColorScheme` (`source/module/color`) を使い、`scheme` prop として受け取って `data-scheme` 属性に渡す。
+  SCSS 側の色はセマンティックカラー (`single-color("名前")`, `leveled-color("scheme", "名前")`) で指定する。
+  詳細は @.claude/rules/color.md を参照。
 - インポートは原則として `/source/...` の絶対エイリアスを使う (相対パスの `../../` は避ける)。
   ただし、**同一コンポーネント内は `./` 相対パスを用いる**。
 
@@ -70,6 +70,7 @@ Node のバージョンは Volta で 20.18.0 に固定。
 - @.claude/rules/typescript.md — 命名規則・TypeScript 共通スタイル (`*.ts`, `*.tsx`)
 - @.claude/rules/react.md — React 関連スタイル (`*.tsx`, `*.yml`)
 - @.claude/rules/css.md — SCSS スタイル (`*.scss`)
+- @.claude/rules/color.md — 色の指定 (セマンティックカラー) (`*.scss`)
 
 ## ストーリー
 実装を追加・変更したら、`source/story/atom|compound/<name>.tsx` にストーリーを追加・更新する。
