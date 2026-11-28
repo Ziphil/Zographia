@@ -1,5 +1,6 @@
 //
 
+import {DeepPartial} from "ts-essentials";
 import {ResponsiveValue} from "/source/module/responsive";
 
 
@@ -9,7 +10,7 @@ export type StyleDefinitions = {
   fontFeatureSettings: FontFeatureSettingsStyleDefinition,
   space: SpaceStyleDefinition
 };
-export type PartialStyleDefinitions = Partial<StyleDefinitions>;
+export type PartialStyleDefinitions = DeepPartial<StyleDefinitions>;
 
 export type FontFamilyStyleDefinition = {
   main: string,
