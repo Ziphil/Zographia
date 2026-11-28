@@ -54,7 +54,7 @@
   &[data-font-family="monospace"] {
     font-size: 3.5zu;
     font-family: font-family("monospace");
-    font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
+    font-feature-settings: font-feature-settings("monospace") !important;
     white-space: pre;
   }
 }

@@ -61,7 +61,7 @@
   padding-inline: 1zu;
   font-size: 3.5zu;
   font-family: font-family("monospace");
-  font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
+  font-feature-settings: font-feature-settings("monospace") !important;
   white-space: pre;
   text-autospace: no-autospace;
   background-color: var(--block-background-color);
@@ -127,7 +127,7 @@
   padding-inline: 2zu;
   font-size: 3.5zu;
   font-family: font-family("monospace");
-  font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
+  font-feature-settings: font-feature-settings("monospace") !important;
   white-space: pre;
   text-autospace: no-autospace;
   line-height: var(--pre-line-height);

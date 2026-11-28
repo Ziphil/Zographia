@@ -31,6 +31,10 @@
   @return var(#{"--zog-font-family-" + $kind});
 }
 
+@function font-feature-settings($kind) {
+  @return var(#{"--zog-font-feature-settings-" + $kind});
+}
+
 @function background-image($kind) {
   @return var(#{"--zog-background-image-" + $kind});
 }
