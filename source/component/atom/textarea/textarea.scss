@@ -16,10 +16,10 @@
     --focus-border-color: #{single-color("border-control-error-focus")};
   }
   &[data-font-family="main"] {
-    --line-height: #{global("line-height")};
+    --line-height: #{line-height("normal")};
   }
   &[data-font-family="monospace"] {
-    --line-height: #{global("line-height-narrow")};
+    --line-height: #{line-height("narrow")};
   }
 }
 

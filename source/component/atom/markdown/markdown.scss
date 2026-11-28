@@ -9,8 +9,8 @@
   --block-background-color: #{single-color("border")};
   --table-border-color: #{single-color("border")};
   --blockquote-border-color: #{single-color("border")};
-  --line-height: #{global("line-height")};
-  --pre-line-height: #{global("line-height-narrow")};
+  --line-height: #{line-height("normal")};
+  --pre-line-height: #{line-height("narrow")};
   &[data-compact] {
     --row-gap: 2zu;
   }

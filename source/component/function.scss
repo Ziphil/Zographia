@@ -15,6 +15,10 @@
   @return global("color-" + $scheme);
 }
 
+@function line-height($kind) {
+  @return global("line-height-" + $kind);
+}
+
 @function alpha($color, $alpha) {
   @return color-mix(in srgb, #{$color}, transparent calc((1 - #{$alpha}) * 100%));
 }
@@ -55,14 +59,14 @@
   &::before {
     width: zu(0);
     height: zu(0);
-    margin-block-start: calc((1em - 1lh) * 0.5 + $additional-margin);
+    margin-block-start: calc((1em - 1lh) / 2 + $additional-margin);
     display: block;
     content: "";
   }
   &::after {
     width: zu(0);
     height: zu(0);
-    margin-block-end: calc((1em - 1lh) * 0.5 + $additional-margin);
+    margin-block-end: calc((1em - 1lh) / 2 + $additional-margin);
     display: block;
     content: "";
   }
@@ -73,14 +77,14 @@
   &::before {
     width: zu(0);
     height: zu(0);
-    margin-block-start: calc((1em - #{$line-height}) * 0.5 + $additional-margin);
+    margin-block-start: calc((1em - #{$line-height}) / 2 + $additional-margin);
     display: block;
     content: "";
   }
   &::after {
     width: zu(0);
     height: zu(0);
-    margin-block-end: calc((1em - #{$line-height}) * 0.5 + $additional-margin);
+    margin-block-end: calc((1em - #{$line-height}) / 2 + $additional-margin);
     display: block;
     content: "";
   }

@@ -15,22 +15,22 @@
 
 .root {
   &[data-line-height="normal"] {
-    @include line-height(global("line-height"), calc(var(--additional-margin) * -1));
+    @include line-height(line-height("normal"), calc(var(--additional-margin) * -1));
   }
   &[data-line-height="narrow"] {
-    @include line-height(global("line-height-narrow"), calc(var(--additional-margin) * -1));
+    @include line-height(line-height("narrow"), calc(var(--additional-margin) * -1));
   }
   &[data-line-height="wide"] {
-    @include line-height(global("line-height-wide"), calc(var(--additional-margin) * -1));
+    @include line-height(line-height("wide"), calc(var(--additional-margin) * -1));
   }
   &[data-line-height="normalFixed"] {
-    @include fixed-line-height(calc(1em + (global("line-height") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
+    @include fixed-line-height(calc(1em + (line-height("normal") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
   }
   &[data-line-height="narrowFixed"] {
-    @include fixed-line-height(calc(1em + (global("line-height-narrow") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
+    @include fixed-line-height(calc(1em + (line-height("narrow") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
   }
   &[data-line-height="wideFixed"] {
-    @include fixed-line-height(calc(1em + (global("line-height-wide") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
+    @include fixed-line-height(calc(1em + (line-height("wide") - 1) * global("font-size")), calc(var(--additional-margin) * -1));
   }
   &[data-justify] {
     text-align: justify;
