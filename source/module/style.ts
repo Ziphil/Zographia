@@ -4,7 +4,7 @@ import {ResponsiveValue} from "/source/module/responsive";
 
 
 export type StyleDefinitions = {
-  fontSize: string | ResponsiveValue<string>,
+  unit: string | ResponsiveValue<string>,
   fontFamily: FontFamilyStyleDefinition,
   space: SpaceStyleDefinition
 };

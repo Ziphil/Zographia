@@ -27,7 +27,7 @@ export function getColorDefinitionsVarCss(definitions: ColorDefinitions): string
 
 export function getStyleDefinitionsVarCss(definitions: StyleDefinitions, device: Device): string {
   const varCss = [];
-  varCss.push(`--zog-font-size: ${resolveResponsiveValue(definitions.fontSize, device)};`);
+  varCss.push(`--zog-unit: ${resolveResponsiveValue(definitions.unit, device)};`);
   varCss.push(`--zog-font-family-main: ${definitions.fontFamily.main};`);
   varCss.push(`--zog-font-family-monospace: ${definitions.fontFamily.monospace};`);
   varCss.push(`--zog-space-page-horizontal: ${resolveResponsiveValue(definitions.space.pageHorizontal, device)};`);

@@ -27,7 +27,7 @@ export const DEFAULT_COLOR_DEFINITIONS = {
 } as const;
 
 export const DEFAULT_STYLE_DEFINITIONS = {
-  fontSize: ["16px", "14px"],
+  unit: ["16px", "14px"],
   fontFamily: {
     main: "'Noto Sans Display', 'Noto Sans JP', sans-serif",
     monospace: "'Noto Sans Mono', 'Noto Sans JP', monospace"

@@ -3,40 +3,36 @@
 @use "sass:math" as *;
 
 
-@function global($name) {
-  @return var(#{"--zog-" + $name});
-}
-
 @function leveled-color($scheme, $level) {
-  @return global("color-" + $scheme + "-" + $level);
+  @return var(#{"--zog-color-" + $scheme + "-" + $level});
 }
 
 @function single-color($scheme) {
-  @return global("color-" + $scheme);
+  @return var(#{"--zog-color-" + $scheme});
 }
 
 @function space($kind) {
-  @return global("space-" + $kind);
+  @return var(#{"--zog-space-" + $kind});
 }
 
 @function border-radius($kind) {
-  @return global("border-radius-" + $kind);
+  @return var(#{"--zog-border-radius-" + $kind});
 }
 
 @function shadow-setting($kind) {
-  @return global("shadow-setting-" + $kind);
+  @return var(#{"--zog-shadow-setting-" + $kind});
 }
 
 @function line-height($kind) {
-  @return global("line-height-" + $kind);
+  @return var(#{"--zog-line-height-" + $kind});
 }
 
 @function font-family($kind) {
-  @return global("font-family-" + $kind);
+  @return var(#{"--zog-font-family-" + $kind});
 }
 
 @function background-image($kind) {
-  @return global("background-image-" + $kind);
+  @return var(#{"--zog-background-image-" + $kind});
 }
 
 @function alpha($color, $alpha) {
