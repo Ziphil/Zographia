@@ -27,10 +27,12 @@ export const DEFAULT_COLOR_DEFINITIONS = {
 } as const;
 
 export const DEFAULT_STYLE_DEFINITIONS = {
+  fontSize: ["16px", "14px"],
   fontFamily: {
     main: "'Noto Sans Display', 'Noto Sans JP', sans-serif",
     monospace: "'Noto Sans Mono', 'Noto Sans JP', monospace"
   },
-  fontSize: ["16px", "14px"],
-  pageHorizontalPadding: [`${10 / 4}em`, `${4 / 4}em`]
+  space: {
+    pageHorizontal: [`${10 / 4}em`, `${4 / 4}em`]
+  }
 } as const satisfies DeepRequired<StyleDefinitions>;

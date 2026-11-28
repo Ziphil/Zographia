@@ -30,7 +30,7 @@ export function getStyleDefinitionsVarCss(definitions: StyleDefinitions, device:
   varCss.push(`--zog-font-size: ${resolveResponsiveValue(definitions.fontSize, device)};`);
   varCss.push(`--zog-font-family-main: ${definitions.fontFamily.main};`);
   varCss.push(`--zog-font-family-monospace: ${definitions.fontFamily.monospace};`);
-  varCss.push(`--zog-page-horizontal-padding: ${resolveResponsiveValue(definitions.pageHorizontalPadding, device)};`);
+  varCss.push(`--zog-space-page-horizontal: ${resolveResponsiveValue(definitions.space.pageHorizontal, device)};`);
   const css = `:root {\n${varCss.join("\n")}\n}`;
   return css;
 }
