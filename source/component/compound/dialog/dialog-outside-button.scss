@@ -11,7 +11,7 @@
 .root {
   font-size: 4zu;
   color: var(--text-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   cursor: pointer;
   transition: 0.1s color;
   &:hover {

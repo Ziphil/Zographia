@@ -8,7 +8,7 @@
   inset-inline-start: -2zu;
   width: 3.5zu;
   border: solid 1zx var(--border-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   background-color: var(--grip-container-background-color);
   display: flex;
   flex-direction: column;

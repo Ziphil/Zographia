@@ -65,7 +65,7 @@
 
 .root-text {
   color: var(--text-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   text-decoration-line: underline;
   display: inline;
   position: relative;
@@ -127,7 +127,7 @@
 .loading {
   inset: 0zu;
   background-color: var(--background-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   align-items: center;
   justify-content: center;
   display: none;

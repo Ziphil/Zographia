@@ -7,7 +7,7 @@
   padding-block: 0.5zu;
   font-size: 3.5zu;
   color: var(--button-text-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   cursor: pointer;
   display: flex;
   align-items: center;

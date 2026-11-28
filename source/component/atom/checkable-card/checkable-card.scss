@@ -16,7 +16,7 @@
   padding-block: 2.5zu;
   column-gap: 2zu;
   border: solid 1zx var(--border-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   background-color: alpha(var(--background-color), 0.5);
   display: flex;
   align-items: flex-start;

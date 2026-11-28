@@ -65,7 +65,7 @@
   white-space: pre;
   text-autospace: no-autospace;
   background-color: var(--block-background-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="img"]) img {
@@ -132,7 +132,7 @@
   text-autospace: no-autospace;
   line-height: var(--pre-line-height);
   background-color: var(--block-background-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   overflow-x: auto;
   >code {
     font-size: inherit;
@@ -145,7 +145,7 @@
 }
 
 .inner:not([data-unstyled~="table"]) table {
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   border-spacing: 0zu;
   border-collapse: separate;
   align-self: center;
@@ -173,17 +173,17 @@
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:first-child {
-  border-start-start-radius: global("border-radius");
+  border-start-start-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:last-child {
-  border-start-end-radius: global("border-radius");
+  border-start-end-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:first-child {
-  border-end-start-radius: global("border-radius");
+  border-end-start-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:last-child {
-  border-end-end-radius: global("border-radius");
+  border-end-end-radius: border-radius("normal");
 }

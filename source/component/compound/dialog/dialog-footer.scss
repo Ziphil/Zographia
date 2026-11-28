@@ -11,8 +11,8 @@
   padding-block: var(--footer-padding-block);
   padding-inline: var(--pane-padding-inline);
   column-gap: 3zu;
-  border-bottom-left-radius: global("border-radius");
-  border-bottom-right-radius: global("border-radius");
+  border-end-start-radius: border-radius("normal");
+  border-end-end-radius: border-radius("normal");
   border-block-start: solid 1zx var(--border-color);
   background-color: var(--footer-background-color);
   background-image: global("noise-background-image");

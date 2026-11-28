@@ -34,7 +34,7 @@
   line-height: 1;
   color: var(--text-color);
   background-color: var(--background-color);
-  border-radius: 1000px;
+  border-radius: border-radius("max");
   display: inline-flex;
   align-items: center;
   justify-content: center;

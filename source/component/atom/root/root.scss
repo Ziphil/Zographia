@@ -5,7 +5,9 @@
 
 
 :root {
-  --zog-border-radius: 2zx;
+  // 角丸半径
+  --zog-border-radius-normal: 2zx;
+  --zog-border-radius-max: 10000px;
   // 影の設定
   --zog-shadow-setting-box: 0zx 1zx 2zx;
   --zog-shadow-setting-stain: inset 0zx 0zx 16zx;

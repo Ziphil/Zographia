@@ -43,7 +43,7 @@
   height: 4.5zu;
   background-color: var(--background-color);
   border: solid 1px var(--border-color);
-  border-radius: 1000px;
+  border-radius: border-radius("max");
   box-shadow: inset shadow-setting("box") var(--box-shadow-color);
   line-height: 1;
   box-sizing: border-box;
@@ -70,7 +70,7 @@
   width: 2.5zu;
   height: 2.5zu;
   background-color: var(--icon-color);
-  border-radius: 1000px;
+  border-radius: border-radius("max");
   opacity: 0;
   transition: 0.1s color, 0.1s opacity;
   .input:checked +.label >& {

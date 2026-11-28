@@ -15,7 +15,7 @@
 
 .root {
   background-color: var(--background-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   border: solid 1zx var(--border-color);
   display: flex;
   position: relative;

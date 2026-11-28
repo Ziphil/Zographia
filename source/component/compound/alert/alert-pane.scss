@@ -15,7 +15,7 @@
   background-color: var(--background-color);
   background-image: global("noise-background-image");
   box-shadow: shadow-setting("stain") var(--stain-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   display: flex;
   flex-direction: column;
   box-sizing: border-box;

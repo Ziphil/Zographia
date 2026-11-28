@@ -16,8 +16,8 @@
 
 .root {
   padding-block-end: 2zu;
-  border-start-start-radius: global("border-radius");
-  border-start-end-radius: global("border-radius");
+  border-start-start-radius: border-radius("normal");
+  border-start-end-radius: border-radius("normal");
   border-block-end: solid 1zu transparent;
   display: grid;
   align-items: center;

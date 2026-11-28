@@ -25,7 +25,7 @@
   inset-block-end: 2zx;
   color: var(--marker-color);
   border: solid 1zx var(--marker-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   line-height: 1;
   display: inline-flex;
   align-items: center;

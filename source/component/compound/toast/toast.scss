@@ -17,7 +17,7 @@
   padding-inline-end: 3zu;
   padding-inline-start: 5zu;
   column-gap: 3zu;
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
   box-shadow: shadow-setting("box") var(--box-shadow-color);
@@ -30,8 +30,8 @@
     inset-block-end: 0zx;
     inset-inline-start: -1zx;
     inline-size: 2zu;
-    border-start-start-radius: global("border-radius");
-    border-end-start-radius: global("border-radius");
+    border-start-start-radius: border-radius("normal");
+    border-end-start-radius: border-radius("normal");
     background-color: var(--icon-color);
     flex: 0 0 auto;
     content: "";

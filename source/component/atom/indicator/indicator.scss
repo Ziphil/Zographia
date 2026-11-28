@@ -19,7 +19,7 @@
       height: 2zu;
       inset-block-start: -1zu;
       inset-inline-end: -1zu;
-      border-radius: 2zu;
+      border-radius: border-radius("max");
       background-color: var(--background-color);
       content: "";
       position: absolute;

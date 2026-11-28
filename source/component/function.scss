@@ -15,6 +15,10 @@
   @return global("color-" + $scheme);
 }
 
+@function border-radius($kind) {
+  @return global("border-radius-" + $kind);
+}
+
 @function shadow-setting($kind) {
   @return global("shadow-setting-" + $kind);
 }
@@ -102,18 +106,18 @@
 }
 
 @mixin control-group-vars {
-  --left-border-radius: #{global("border-radius")};
-  --right-border-radius: #{global("border-radius")};
+  --left-border-radius: #{border-radius("normal")};
+  --right-border-radius: #{border-radius("normal")};
   --right-border-width: #{zx(1)};
   :global(.control-group) >& {
     &:first-child {
-      --left-border-radius: #{global("border-radius")};
+      --left-border-radius: #{border-radius("normal")};
     }
     &:not(:first-child) {
       --left-border-radius: #{zu(0)};
     }
     &:last-child {
-      --right-border-radius: #{global("border-radius")};
+      --right-border-radius: #{border-radius("normal")};
     }
     &:not(:last-child) {
       --right-border-radius: #{zu(0)};

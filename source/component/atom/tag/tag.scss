@@ -24,7 +24,7 @@
   line-height: 1;
   color: var(--text-color);
   background-color: var(--background-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   display: inline-flex;
   align-items: center;
 }

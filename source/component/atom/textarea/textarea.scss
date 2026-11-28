@@ -25,7 +25,7 @@
 
 .root {
   font-size: 4zu;
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
   box-shadow: inset shadow-setting("box") var(--box-shadow-color);

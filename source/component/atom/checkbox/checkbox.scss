@@ -44,7 +44,7 @@
   height: 4.5zu;
   background-color: var(--background-color);
   border: solid 1px var(--border-color);
-  border-radius: global("border-radius");
+  border-radius: border-radius("normal");
   box-shadow: inset shadow-setting("box") var(--box-shadow-color);
   line-height: 1;
   box-sizing: border-box;
