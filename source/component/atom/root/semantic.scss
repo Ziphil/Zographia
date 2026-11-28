@@ -69,11 +69,56 @@ body *[data-scheme] {
   @include theme("dark") {
     // 全体背景
     --zog-color-background: #{single-color("background-dark")};
-    --zog-color-overlay: #{alpha(single-color("black"), 0.5)};
+    --zog-color-overlay: #{alpha(single-color("black"), 0.75)};
+    // 背景 (surface)
+    --zog-color-surface-panel: #{leveled-color("gray", 9)};
+    --zog-color-surface-panel-hover: #{leveled-color("gray", 8)};
+    --zog-color-surface-control: #{single-color("black")};
+    --zog-color-scheme-surface-solid: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-surface-solid-hover: #{leveled-color("scheme", 5)};
+    --zog-color-scheme-surface-light: #{single-color("background-dark")};
+    --zog-color-scheme-surface-light-hover: #{leveled-color("scheme", 9)};
+    --zog-color-scheme-surface-soft: #{leveled-color("scheme", 8)};
+    --zog-color-scheme-surface-panel-hover: #{leveled-color("scheme", 8)};
+    --zog-color-scheme-surface-subtle: #{leveled-color("scheme", 9)};
     // テキスト (text)
     --zog-color-text: #{single-color("text-dark")};
+    --zog-color-text-muted: #{leveled-color("gray", 4)};
+    --zog-color-text-muted-hover: #{leveled-color("gray", 3)};
+    --zog-color-text-label: #{leveled-color("gray", 2)};
+    --zog-color-text-error: #{leveled-color("red", 4)};
+    --zog-color-text-error-hover: #{leveled-color("red", 3)};
+    --zog-color-text-overlay: #{single-color("white")};
+    --zog-color-text-overlay-hover: #{leveled-color("primary", 0)};
+    --zog-color-text-heading: #{leveled-color("primary", 4)};
+    --zog-color-text-heading-secondary: #{leveled-color("secondary", 4)};
+    --zog-color-scheme-text: #{leveled-color("scheme", 4)};
+    --zog-color-scheme-text-solid: #{single-color("white")};
+    --zog-color-scheme-text-light: #{leveled-color("scheme", 4)};
+    --zog-color-scheme-text-light-hover: #{leveled-color("scheme", 3)};
+    --zog-color-scheme-text-soft: #{single-color("text-dark")};
+    // 罫線 (border)
+    --zog-color-border: #{leveled-color("gray", 8)};
+    --zog-color-border-control: #{leveled-color("gray", 6)};
+    --zog-color-border-control-error: #{leveled-color("red", 6)};
+    --zog-color-border-control-focus: #{leveled-color("primary", 4)};
+    --zog-color-border-control-error-focus: #{leveled-color("red", 4)};
+    --zog-color-border-selected: #{leveled-color("primary", 6)};
+    --zog-color-scrollbar: #{leveled-color("gray", 4)};
+    --zog-color-scheme-border-solid: #{leveled-color("scheme", 5)};
+    --zog-color-scheme-border-solid-hover: #{leveled-color("scheme", 4)};
+    --zog-color-scheme-border-light: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-border-light-hover: #{leveled-color("scheme", 6)};
+    --zog-color-scheme-border-subtle: #{leveled-color("scheme", 8)};
+    // 影 (shadow)
+    --zog-color-shadow: #{alpha(single-color("black"), 0.25)};
+    --zog-color-shadow-error: #{alpha(single-color("black"), 0.25)};
+    --zog-color-scheme-shadow: #{alpha(single-color("black"), 0.25)};
+    // 陰影 (shade)
+    --zog-color-scheme-shade-solid: #{alpha(single-color("black"), 0.1)};
+    --zog-color-scheme-shade-light: #{alpha(single-color("black"), 0.5)};
     // 背景エフェクト (stain)
-    --zog-color-stain: #{alpha(single-color("stain-dark"), 0.2)};
+    --zog-color-stain: #{alpha(single-color("stain-dark"), 0.25)};
     // フォーカスリング (ring)
     --zog-color-ring: #{alpha(single-color("white"), 0.75)};
     --zog-color-ring-overlay: #{alpha(single-color("white"), 0.75)};

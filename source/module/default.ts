@@ -17,12 +17,12 @@ export const DEFAULT_COLOR_DEFINITIONS = {
   orange: createColorDefinition("oklch(70% 40% 55)", "oklch(35% 20% 55)"),
   gray: createColorDefinition("oklch(65% 2% 58)", "oklch(35% 2% 58)"),
   white: createColor("white"),
-  black: createColor("black"),
+  black: createColor("oklch(20% 2% 58)"),
   textLight: createColor("oklch(22% 5% 58)"),
   textDark: createColor("oklch(99% 2% 58)"),
   backgroundLight: createColor("oklch(99% 0% 58)"),
   stainLight: createColor("oklch(63% 18% 58)"),
-  backgroundDark: createColor("oklch(30% 10% 58)"),
+  backgroundDark: createColor("oklch(25% 2% 58)"),
   stainDark: createColor("black")
 } as const;
 
