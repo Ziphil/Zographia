@@ -4,8 +4,8 @@ import {ResponsiveValue} from "/source/module/responsive";
 
 
 export type StyleDefinitions = {
-  fontFamily: FontFamilyStyleDefinition,
   fontSize: string | ResponsiveValue<string>,
+  fontFamily: FontFamilyStyleDefinition,
   pageHorizontalPadding: string | ResponsiveValue<string>
 };
 export type PartialStyleDefinitions = Partial<StyleDefinitions>;

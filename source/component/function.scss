@@ -31,6 +31,10 @@
   @return global("line-height-" + $kind);
 }
 
+@function font-family($kind) {
+  @return global("font-family-" + $kind);
+}
+
 @function background-image($kind) {
   @return global("background-image-" + $kind);
 }

@@ -53,7 +53,7 @@
   order: 10;
   &[data-font-family="monospace"] {
     font-size: 3.5zu;
-    font-family: global("font-family-monospace");
+    font-family: font-family("monospace");
     font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
     white-space: pre;
   }

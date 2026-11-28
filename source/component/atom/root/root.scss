@@ -26,7 +26,7 @@
 
 html {
   font-size: global("font-size");
-  font-family: global("font-family-main");
+  font-family: font-family("main");
   font-feature-settings: "palt" 1, "pkna" 1, "lnum" 1, "kern" 1, "ss04" 1 !important;
   text-decoration-skip-ink: none;
   text-decoration-thickness: 0.003em;
