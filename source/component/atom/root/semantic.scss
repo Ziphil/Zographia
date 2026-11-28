@@ -111,9 +111,9 @@ body *[data-scheme] {
     --zog-color-scheme-border-light-hover: #{leveled-color("scheme", 6)};
     --zog-color-scheme-border-subtle: #{leveled-color("scheme", 8)};
     // 影 (shadow)
-    --zog-color-shadow: #{alpha(single-color("black"), 0.25)};
-    --zog-color-shadow-error: #{alpha(single-color("black"), 0.25)};
-    --zog-color-scheme-shadow: #{alpha(single-color("black"), 0.25)};
+    --zog-color-shadow: #{alpha(single-color("black"), 0.2)};
+    --zog-color-shadow-error: #{alpha(single-color("black"), 0.2)};
+    --zog-color-scheme-shadow: #{alpha(single-color("black"), 0.2)};
     // 陰影 (shade)
     --zog-color-scheme-shade-solid: #{alpha(single-color("black"), 0.1)};
     --zog-color-scheme-shade-light: #{alpha(single-color("black"), 0.5)};
