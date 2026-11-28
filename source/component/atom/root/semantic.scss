@@ -59,9 +59,9 @@ body *[data-scheme] {
     --zog-color-scheme-shade-light: #{alpha(leveled-color("scheme", 5), 0.1)};
     // 背景エフェクト (stain)
     --zog-color-stain: #{alpha(single-color("stain-light"), 0.1)};
-    // フォーカスリング (focus-ring)
-    --zog-color-focus-ring: #{alpha(single-color("background-dark"), 0.75)};
-    --zog-color-focus-ring-overlay: #{alpha(single-color("white"), 0.75)};
+    // フォーカスリング (ring)
+    --zog-color-ring: #{alpha(single-color("background-dark"), 0.75)};
+    --zog-color-ring-overlay: #{alpha(single-color("white"), 0.75)};
   }
 }
 
@@ -75,8 +75,8 @@ body *[data-scheme] {
     --zog-color-text: #{single-color("text-dark")};
     // 背景エフェクト (stain)
     --zog-color-stain: #{alpha(single-color("stain-dark"), 0.2)};
-    // フォーカスリング (focus-ring)
-    --zog-color-focus-ring: #{alpha(single-color("white"), 0.75)};
-    --zog-color-focus-ring-overlay: #{alpha(single-color("white"), 0.75)};
+    // フォーカスリング (ring)
+    --zog-color-ring: #{alpha(single-color("white"), 0.75)};
+    --zog-color-ring-overlay: #{alpha(single-color("white"), 0.75)};
   }
 }

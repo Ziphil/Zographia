@@ -6,7 +6,6 @@
 .root {
   @include control-group-vars;
   --box-shadow-color: #{leveled-color("scheme", "shadow")};
-  --focus-color: #{single-color("focus-ring")};
   &[data-variant="solid"] {
     --text-color: #{leveled-color("scheme", "text-solid")};
     --border-color: #{leveled-color("scheme", "border-solid")};
@@ -28,11 +27,6 @@
 .root-text {
   --text-color: #{leveled-color("scheme", "text-light")};
   --hover-text-color: #{leveled-color("scheme", "text-light-hover")};
-  --focus-color: #{single-color("focus-ring")};
-}
-
-.root-unstyled {
-  --focus-color: #{single-color("focus-ring")};
 }
 
 .root {
@@ -58,7 +52,7 @@
     background-image: linear-gradient(to bottom, var(--background-gradient-color), transparent);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
   &:disabled,
@@ -92,7 +86,7 @@
     }
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
   &:disabled,
@@ -120,7 +114,7 @@
     }
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
   &:disabled,

@@ -50,8 +50,8 @@ export const SEMANTIC_COLOR_DESCRIPTIONS = {
   "scheme-shade-solid": "solid バリアントに重ねる陰影グラデーション。",
   "scheme-shade-light": "light バリアントに重ねる陰影グラデーション。",
   "stain": "背景の縁に付ける背景エフェクト。",
-  "focus-ring": "キーボード操作でフォーカスしたとき (`:focus-visible`) のフォーカスリング。コンポーネントやスキームによらず全体でこの色を使う。",
-  "focus-ring-overlay": "暗幕の上に置く要素のフォーカスリング。"
+  "ring": "キーボード操作でフォーカスしたとき (`:focus-visible`) のフォーカスリング。コンポーネントやスキームによらず全体でこの色を使う。",
+  "ring-overlay": "暗幕の上に置く要素のフォーカスリング。"
 } as Record<string, string>;
 
 const CATEGORY_TITLES = {
@@ -62,11 +62,11 @@ const CATEGORY_TITLES = {
   shadow: "影 (shadow)",
   shade: "陰影 (shade)",
   stain: "背景エフェクト (stain)",
-  focusRing: "フォーカスリング (focus-ring)",
+  ring: "フォーカスリング (ring)",
   other: "その他"
 } as Record<SemanticColorCategory, string>;
 
-export const SEMANTIC_COLOR_CATEGORIES = ["background", "surface", "text", "border", "shadow", "shade", "stain", "focusRing", "other"] as const;
+export const SEMANTIC_COLOR_CATEGORIES = ["background", "surface", "text", "border", "shadow", "shade", "stain", "ring", "other"] as const;
 export type SemanticColorCategory = (typeof SEMANTIC_COLOR_CATEGORIES)[number];
 
 export type SemanticColorSpec = {
@@ -186,8 +186,8 @@ function getCategory(name: string): SemanticColorCategory {
     return "shade";
   } else if (/^stain/.test(bareName)) {
     return "stain";
-  } else if (/^focus-ring/.test(bareName)) {
-    return "focusRing";
+  } else if (/^ring/.test(bareName)) {
+    return "ring";
   } else {
     return "other";
   }

@@ -8,7 +8,6 @@
   --background-color: #{single-color("surface-control")};
   --checked-background-color: #{leveled-color("scheme", "surface-solid")};
   --checked-border-color: #{leveled-color("scheme", "border-solid")};
-  --focus-color: #{single-color("focus-ring")};
   &:not([data-error]) {
     --border-color: #{single-color("border-control")};
     --box-shadow-color: #{single-color("shadow")};
@@ -58,7 +57,7 @@
     background-color: var(--checked-background-color);
   }
   .input:focus-visible +& {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
   .input:disabled +& {

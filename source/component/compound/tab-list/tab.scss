@@ -4,7 +4,6 @@
 
 
 .root {
-  --focus-color: #{single-color("focus-ring")};
   &:not([data-selected]) {
     --text-color: #{single-color("text-muted")};
     --highlight-color: #{single-color("border")};
@@ -33,7 +32,7 @@
     border-block-end-color: var(--highlight-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
 }

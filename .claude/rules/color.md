@@ -33,7 +33,7 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 - 例: `surface-panel`, `surface-control` — 現状どちらも白だが別の名前
 
 ### 部位を先頭に置く
-`surface` (背景), `text` (文字やアイコン), `border` (罫線), `shadow` (影), `shade` (陰影), `focus-ring` (フォーカスリング) などの部位を先頭に置いてください。
+`surface` (背景), `text` (文字やアイコン), `border` (罫線), `shadow` (影), `shade` (陰影), `ring` (フォーカスリング) などの部位を先頭に置いてください。
 
 ### バリアントがあるコンポーネント
 `(部位)-(バリアント)` の形にしてください。
@@ -70,7 +70,7 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 
 - 例: `text-muted-hover`, `border-control-error-focus`
 
-`focus-ring` はリングそのものの色なので、`-focus` は付けません。
+`ring` はリングそのものの色なので、`-focus` は付けません。
 
 ## 透明度
 影, stain, 暗幕, フォーカスリングのように、透明度込みでその色という意味のものは、定義側で透明度まで含めてください。
@@ -81,18 +81,19 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 - 例: `Card` の stain — `alpha(single-color("stain"), 0.5)`
 
 ## フォーカスリング
-キーボード操作でフォーカスしたとき (`:focus-visible`) のリングは、コンポーネントやスキームによらず `single-color("focus-ring")` の 1 色を使い、要素から `1zx` 離して表示してください。
+キーボード操作でフォーカスしたとき (`:focus-visible`) のリングは、コンポーネントやスキームによらず `single-color("ring")` の 1 色を使い、要素から `1zx` 離して表示してください。
+アプリ全体で色が固定なので、`.root` で `--focus-color` のような変数に定義せず、使う箇所で直接指定します。
 ```scss
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
     outline-offset: 1zx;
   }
 ```
 
-暗幕の上に置く要素 (`Alert` や `Dialog` の閉じるボタンなど) では、代わりに `single-color("focus-ring-overlay")` を使います。
+暗幕の上に置く要素 (`Alert` や `Dialog` の閉じるボタンなど) では、代わりに `single-color("ring-overlay")` を使います。
 
-入力欄のように、フォーカス時に (キーボード操作かどうかによらず) 常に表示するリングには `focus-ring` を使わないでください。
-`focus-ring` では濃すぎるので、代わりにフォーカス時の枠の色を `alpha(…, 0.5)` で薄くして使います。
+入力欄のように、フォーカス時に (キーボード操作かどうかによらず) 常に表示するリングには `ring` を使わないでください。
+`ring` では濃すぎるので、代わりにフォーカス時の枠の色を `alpha(…, 0.5)` で薄くして使います。
 ```scss
   &:focus-within {
     border-color: var(--focus-border-color);
