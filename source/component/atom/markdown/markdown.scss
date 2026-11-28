@@ -4,7 +4,7 @@
 
 
 .root {
-  --heading-text-color: #{single-color("text-heading")};
+  --heading-text-color: #{leveled-color("primary", "text-heading")};
   --marker-color: #{single-color("text-muted")};
   --block-background-color: #{single-color("border")};
   --table-border-color: #{single-color("border")};

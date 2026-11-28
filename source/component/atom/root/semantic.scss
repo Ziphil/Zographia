@@ -29,8 +29,8 @@ body *[data-scheme] {
     --zog-color-text-error-hover: #{leveled-color("red", 6)};
     --zog-color-text-overlay: #{single-color("white")};
     --zog-color-text-overlay-hover: #{leveled-color("primary", 0)};
-    --zog-color-text-heading: #{leveled-color("primary", 5)};
-    --zog-color-text-heading-secondary: #{leveled-color("secondary", 5)};
+    --zog-color-primary-text-heading: #{leveled-color("primary", 5)};
+    --zog-color-secondary-text-heading: #{leveled-color("secondary", 5)};
     --zog-color-scheme-text: #{leveled-color("scheme", 5)};
     --zog-color-scheme-text-solid: #{single-color("white")};
     --zog-color-scheme-text-light: #{leveled-color("scheme", 5)};
@@ -90,8 +90,8 @@ body *[data-scheme] {
     --zog-color-text-error-hover: #{leveled-color("red", 3)};
     --zog-color-text-overlay: #{single-color("white")};
     --zog-color-text-overlay-hover: #{leveled-color("primary", 0)};
-    --zog-color-text-heading: #{leveled-color("primary", 4)};
-    --zog-color-text-heading-secondary: #{leveled-color("secondary", 4)};
+    --zog-color-primary-text-heading: #{leveled-color("primary", 4)};
+    --zog-color-secondary-text-heading: #{leveled-color("secondary", 4)};
     --zog-color-scheme-text: #{leveled-color("scheme", 4)};
     --zog-color-scheme-text-solid: #{single-color("white")};
     --zog-color-scheme-text-light: #{leveled-color("scheme", 4)};

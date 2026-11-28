@@ -11,6 +11,9 @@
 - **スキームに依存する色** — `leveled-color("scheme", "名前")` で参照
   - 例: `leveled-color("scheme", "surface-solid")`
   - `data-scheme` 属性が付いた要素の中ではそのスキームに応じた色になる
+- **特定のスキームの色** — `leveled-color("primary", "名前")` などで参照
+  - 例: `leveled-color("primary", "text-heading")`, `leveled-color("secondary", "text-heading")`
+  - 詳しくは「色相が固定された色」を参照
 
 CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現なので、コンポーネントから直接書かないでください。
 また、セマンティックカラーはテーマに応じて値が切り替わるので、コンポーネント側で `@include theme("light")` などを使って色を出し分ける必要はありません。
@@ -21,9 +24,10 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 既存のセマンティックカラーで表せない用途が出てきたら、新しい名前を追加します。
 
 1. `semantic.scss` の該当するカテゴリーのコメントの下に定義を追加する。
-2. `source/story/document/design/semantic.tsx` の `SEMANTIC_COLOR_DESCRIPTIONS` に意味を追記する。
+2. `source/story/document/design/semantic.tsx` の `DESCRIPTIONS` に意味を追記する。
+   - キーは CSS 変数名から `--zog-color-` を除いたもの (例: `surface-panel`, `scheme-surface-solid`, `primary-text-heading`)。
    - 書き忘れると、Storybook の一覧に「説明なし」と表示される。
-   - 新しいカテゴリーを作った場合は、同ファイルの `getCategory` も更新する。
+   - 新しい部位やカテゴリーを作った場合は、同ファイルの `SEMANTIC_COLOR_PARTS` と `getCategory` も更新する。
 
 ## 命名のルール
 ### 用途で名前を付ける
@@ -55,10 +59,18 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 - 例: `text-overlay` — 暗幕の上に置く文字
 
 ### 色相が固定された色
-`scheme` を使わず `primary` や `secondary` などを直接指定している色は、スキームに依存しない色として扱います。
+`scheme` を使わず `primary` や `secondary` などを直接指定している色は、原則としてスキームに依存しない色として扱い、`single-color` で参照します。
+色相が用途に付いてくるだけの場合です。
 
-- 例: `text-heading` — `primary-5`
-- 例: `border-control-focus`— `primary-5`
+- 例: `border-control-focus` — `primary-5`
+- 例: `text-error` — `red-5`
+
+ただし、同じ用途で色相だけが違う版があるときは、色相をスキームとして表し、`--zog-color-(スキーム)-(名前)` として定義します。
+これは `leveled-color("primary", "名前")` などで参照でき、「primary スキームの "名前" という用途の色」という意味になります。
+この場合も `-secondary` のような接尾辞で色相を表すことはしません。
+
+- 例: `leveled-color("primary", "text-heading")`, `leveled-color("secondary", "text-heading")` — 色相だけが違う見出しの色
+  - 定義していないスキーム (`leveled-color("red", "text-heading")` 等) は存在しない変数になるので使わない
 
 ### 接尾辞
 エラー時の色は、末尾に `-error` を付けた別名にしてください。

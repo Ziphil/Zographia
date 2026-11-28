@@ -24,8 +24,8 @@ const DESCRIPTIONS = {
   "text-error-hover": "",
   "text-overlay": "暗幕の上に置く文字やアイコン。",
   "text-overlay-hover": "",
-  "text-heading": "見出し。",
-  "text-heading-secondary": "secondary の色相で表示する見出し。",
+  "primary-text-heading": "primary の色相で表示する見出し。",
+  "secondary-text-heading": "secondary の色相で表示する見出し。",
   "scheme-text": "スキームの色で表示する文字やアイコン。",
   "scheme-text-solid": "solid バリアント上に置く文字。",
   "scheme-text-light": "light バリアント上に置く文字。白い面の上に置くスキームの色の文字やアイコンにも使う。",
@@ -68,10 +68,13 @@ const CATEGORY_TITLES = {
 const SEMANTIC_COLOR_CATEGORIES = ["background", "surface", "text", "border", "shadow", "shade", "stain", "ring", "other"] as const;
 type SemanticColorCategory = (typeof SEMANTIC_COLOR_CATEGORIES)[number];
 
+const SEMANTIC_COLOR_PARTS = ["background", "overlay", "surface", "text", "border", "scrollbar", "shadow", "shade", "stain", "ring"] as Array<string>;
+
 type SemanticColorSpec = {
   name: string,
-  category: SemanticColorCategory,
-  schemeDependent: boolean
+  scheme: string | null,
+  bareName: string,
+  category: SemanticColorCategory
 };
 
 
@@ -116,7 +119,7 @@ const SemanticColorRow = function ({
   spec: SemanticColorSpec
 }): ReactElement {
 
-  const call = (spec.schemeDependent) ? `leveled-color("scheme", "${spec.name.replace(/^scheme-/, "")}")` : `single-color("${spec.name}")`;
+  const call = (spec.scheme !== null) ? `leveled-color("${spec.scheme}", "${spec.bareName}")` : `single-color("${spec.bareName}")`;
   const description = DESCRIPTIONS[spec.name];
 
   return (
@@ -149,12 +152,21 @@ function collectSemanticColorSpecs(): Array<SemanticColorSpec> {
       }
     }
   }
-  const specs = Array.from(names).map((name) => ({
-    name,
-    category: getCategory(name),
-    schemeDependent: name.startsWith("scheme-")
-  }));
+  const specs = Array.from(names).map((name) => {
+    const {scheme, bareName} = parseName(name);
+    const category = getCategory(bareName);
+    return {name, scheme, bareName, category};
+  });
   return specs;
+}
+
+function parseName(name: string): {scheme: string | null, bareName: string} {
+  const [head, ...rest] = name.split("-");
+  if (!SEMANTIC_COLOR_PARTS.includes(head) && rest.length > 0) {
+    return {scheme: head, bareName: rest.join("-")};
+  } else {
+    return {scheme: null, bareName: name};
+  }
 }
 
 function getAllStyleRules(): Array<CSSStyleRule> {
@@ -169,8 +181,7 @@ function getAllStyleRules(): Array<CSSStyleRule> {
   return styleRules;
 }
 
-function getCategory(name: string): SemanticColorCategory {
-  const bareName = name.replace(/^scheme-/, "");
+function getCategory(bareName: string): SemanticColorCategory {
   if (/^(background|overlay)/.test(bareName)) {
     return "background";
   } else if (/^surface/.test(bareName)) {
