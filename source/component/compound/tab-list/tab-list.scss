@@ -6,7 +6,7 @@
 .root {
   --border-color: #{single-color("border")};
   --selected-text-color: #{leveled-color("scheme", "text")};
-  --selected-highlight-color: #{leveled-color("scheme", "border-strong")};
+  --selected-highlight-color: #{leveled-color("scheme", "surface-solid")};
 }
 
 .root {

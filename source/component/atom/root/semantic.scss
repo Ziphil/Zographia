@@ -49,7 +49,6 @@ body *[data-scheme] {
     --zog-color-scheme-border-light: #{leveled-color("scheme", 3)};
     --zog-color-scheme-border-light-hover: #{leveled-color("scheme", 3)};
     --zog-color-scheme-border-subtle: #{leveled-color("scheme", 1)};
-    --zog-color-scheme-border-strong: #{leveled-color("scheme", 5)};
     // 影 (shadow)
     --zog-color-shadow: #{alpha(leveled-color("gray", 5), 0.2)};
     --zog-color-shadow-error: #{alpha(leveled-color("red", 5), 0.2)};
