@@ -32,7 +32,7 @@ export const DEFAULT_STYLE_DEFINITIONS = {
     pageHorizontal: [`${10 / 4}em`, `${4 / 4}em`]
   },
   fontFamily: {
-    main: "'Noto Sans Display', 'Noto Sans JP', sans-serif",
+    main: "'Noto Sans', 'Noto Sans JP', sans-serif",
     monospace: "'Noto Sans Mono', 'Noto Sans JP', monospace"
   },
   fontFeatureSettings: {
