@@ -21,7 +21,7 @@ export const Menu = create(
     children,
     className
   }: {
-    trigger?: ReactElement,
+    trigger?: ReactElement<any>,
     triggerType?: "click" | "focus" | "hover",
     triggerRest?: number | null,
     placement?: Placement,
@@ -74,7 +74,7 @@ export const Menu = create(
 function transformChildren(children: ReactNode): Array<ReactElement> | null | undefined {
   let index = -1;
   const nextChildren = Children.map(children, (child) => {
-    if (isValidElement(child)) {
+    if (isValidElement<{index?: number}>(child)) {
       if (child.type === MenuItem) {
         index ++;
         return cloneElement(child, {index});

@@ -4,7 +4,7 @@ import {RefObject, createContext} from "react";
 
 
 export type CollapsibleContextValue = {
-  ref: RefObject<HTMLDivElement>,
+  ref: RefObject<HTMLDivElement | null>,
   needTruncation: boolean | undefined,
   show: boolean,
   scrollHeight: number,

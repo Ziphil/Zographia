@@ -30,5 +30,11 @@ root.render(
 ロケールやメッセージの状態は `Root` コンポーネントの内部で管理されています。
 そのため、`useLocale` や `useChangeLocale` などのロケール関連のフックは、`Root` コンポーネントの内側でのみ利用できます。
 
+### `<head>` の管理について
+`Root` コンポーネントは、内部で react-helmet-async の `HelmetProvider` を提供しています。
+そのため、`GoogleAnalytics` コンポーネントは `Root` コンポーネントの内側に置いてください。
+アプリケーション側で `<head>` を操作する場合も、react-helmet-async の `Helmet` を `Root` コンポーネントの内側で使ってください。
+React 18 以前では、`HelmetProvider` を別に用意したり react-helmet と併用したりすると、互いが追加したタグを削除し合ってしまいます。
+
 <ArgTypes/>
 <Stories/>

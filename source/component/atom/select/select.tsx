@@ -81,7 +81,7 @@ export const Select = create(
 function transformChildren(children: ReactNode): Array<ReactElement> | null | undefined {
   let index = -1;
   const nextChildren = Children.map(children, (child) => {
-    if (isValidElement(child)) {
+    if (isValidElement<{index?: number}>(child)) {
       if (child.type === SelectOption) {
         index ++;
         return cloneElement(child, {index});
@@ -95,10 +95,10 @@ function transformChildren(children: ReactNode): Array<ReactElement> | null | un
   return nextChildren;
 };
 
-function getOptionMap<V>(children: ReactNode): Map<V, ReactElement> {
-  const map = new Map<V, ReactElement>();
+function getOptionMap<V>(children: ReactNode): Map<V, ReactElement<SelectOptionElementProps<V>>> {
+  const map = new Map<V, ReactElement<SelectOptionElementProps<V>>>();
   Children.forEach(children, (child) => {
-    if (isValidElement(child)) {
+    if (isValidElement<SelectOptionElementProps<V>>(child)) {
       if (child.type === SelectOption) {
         return map.set(child.props.value, child);
       } else {
@@ -110,3 +110,5 @@ function getOptionMap<V>(children: ReactNode): Map<V, ReactElement> {
   });
   return map;
 };
+
+type SelectOptionElementProps<V> = {value: V, label: ReactNode};

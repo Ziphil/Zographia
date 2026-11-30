@@ -1,6 +1,6 @@
 //
 
-import {ForwardRefExoticComponent, ForwardedRef, FunctionComponent, PropsWithoutRef, Ref, RefAttributes, forwardRef} from "react";
+import {ForwardRefExoticComponent, ForwardedRef, FunctionComponent, PropsWithoutRef, ReactNode, Ref, RefAttributes, forwardRef} from "react";
 import cssModules from "react-css-modules";
 
 
@@ -22,7 +22,10 @@ export function createWithRef<T, P>(...args: [any, FunctionComponentWithForwarde
   if (css !== null && css !== undefined) {
     component = cssModules(component, css.default, {allowMultiple: true, handleNotFoundStyleName: "ignore"});
   }
-  const forwardedComponent = forwardRef<T, P>((props, ref) => component({...props, ref}));
+  // React 19 の型定義に合わせるための型変換
+  // - render 関数の props が PropsWithoutRef<P> になったので、P として扱い直す
+  // - FunctionComponent の返り値に Promise が含まれるようになったが、ここに渡すコンポーネントは全て同期的なので ReactNode として扱う
+  const forwardedComponent = forwardRef<T, P>((props, ref) => component({...props as P, ref}) as ReactNode);
   forwardedComponent.displayName = name ?? "<unknown>";
   return forwardedComponent;
 }

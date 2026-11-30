@@ -28,7 +28,7 @@ export const Modal = create(
     open?: boolean,
     defaultOpen?: boolean,
     onOpenSet?: (open: boolean) => unknown,
-    children: ReactElement,
+    children: ReactElement<any>,
     className?: string
   } & AdditionalProps): ReactElement | null {
 

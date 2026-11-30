@@ -1,8 +1,8 @@
 //
 
 import merge from "lodash-es/merge";
-import {Fragment, ReactElement, ReactNode, Suspense, useEffect, useMemo} from "react";
-import {Helmet} from "react-helmet";
+import {ReactElement, ReactNode, Suspense, useEffect, useMemo} from "react";
+import {Helmet, HelmetProvider} from "react-helmet-async";
 import {useMedia} from "react-use";
 import {AlertGlobalProvider} from "/source/component/compound/alert/alert-global-context";
 import {ToastGlobalProvider} from "/source/component/compound/toast/toast-global-context";
@@ -63,7 +63,7 @@ export const Root = create(
     useInitializeLocale(initialLocale);
 
     return (
-      <Fragment>
+      <HelmetProvider>
         <Helmet key="var-css">
           <style>{colorDefinitionsVarCss}</style>
           <style>{styleDefinitionsVarCss}</style>
@@ -81,7 +81,7 @@ export const Root = create(
             )}
           </RootOtherContextProvider>
         </Suspense>
-      </Fragment>
+      </HelmetProvider>
     );
 
   }
