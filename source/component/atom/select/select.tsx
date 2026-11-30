@@ -2,8 +2,7 @@
 
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faAngleDown} from "@fortawesome/sharp-regular-svg-icons";
-import {Children, ReactElement, ReactNode, cloneElement, useCallback, useMemo, useState} from "react";
-import {isElement} from "react-is";
+import {Children, ReactElement, ReactNode, cloneElement, isValidElement, useCallback, useMemo, useState} from "react";
 import {create} from "/source/component/create";
 import {AdditionalProps, aria, data} from "/source/module/data";
 import {SelectContextProvider} from "./select-context";
@@ -82,7 +81,7 @@ export const Select = create(
 function transformChildren(children: ReactNode): Array<ReactElement> | null | undefined {
   let index = -1;
   const nextChildren = Children.map(children, (child) => {
-    if (isElement(child)) {
+    if (isValidElement(child)) {
       if (child.type === SelectOption) {
         index ++;
         return cloneElement(child, {index});
@@ -99,7 +98,7 @@ function transformChildren(children: ReactNode): Array<ReactElement> | null | un
 function getOptionMap<V>(children: ReactNode): Map<V, ReactElement> {
   const map = new Map<V, ReactElement>();
   Children.forEach(children, (child) => {
-    if (isElement(child)) {
+    if (isValidElement(child)) {
       if (child.type === SelectOption) {
         return map.set(child.props.value, child);
       } else {

@@ -1,8 +1,7 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
 import {Placement, autoUpdate, flip as flipMiddleware, inline as inlineMiddleware, useFloating, useTransitionStatus} from "@floating-ui/react";
-import {Children, Fragment, ReactElement, ReactNode, cloneElement, useMemo, useState} from "react";
-import {isElement} from "react-is";
+import {Children, Fragment, ReactElement, ReactNode, cloneElement, isValidElement, useMemo, useState} from "react";
 import {create} from "/source/component/create";
 import {AdditionalProps} from "/source/module/data";
 import {MenuContextProvider} from "./menu-context";
@@ -75,7 +74,7 @@ export const Menu = create(
 function transformChildren(children: ReactNode): Array<ReactElement> | null | undefined {
   let index = -1;
   const nextChildren = Children.map(children, (child) => {
-    if (isElement(child)) {
+    if (isValidElement(child)) {
       if (child.type === MenuItem) {
         index ++;
         return cloneElement(child, {index});
