@@ -3,8 +3,8 @@
 import {Dispatch, createContext, useCallback, useEffect, useMemo, useState} from "react";
 import {IntlShape, createIntl, createIntlCache} from "react-intl";
 import {useMount} from "react-use";
-import type {Locale, MessageInventory} from "/source/hook/locale";
 import {builtinMessageInventory} from "/source/message";
+import type {Locale, MessageInventory} from "/source/module/message";
 import {getMessages} from "/source/module/message";
 
 

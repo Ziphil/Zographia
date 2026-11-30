@@ -1,7 +1,8 @@
 //
 
 import Color from "colorjs.io";
-import {useContext} from "react";
+import {Dispatch, useCallback, useContext} from "react";
+import {IntlShape} from "react-intl";
 import {
   ColorDefinitions,
   ColorLevel,
@@ -11,9 +12,43 @@ import {
   getLeveledColor,
   getSingleColor
 } from "/source/module";
+import {Locale, MessageInventory} from "/source/module/message";
 import {Device, ResponsiveValue, resolveResponsiveValue} from "/source/module/responsive";
-import {rootOtherContext} from "./root-other-context";
+import {rootLocaleContext} from "./root-locale-context";
+import {applyTheme, getTheme, rootOtherContext} from "./root-other-context";
 
+
+export function useLocale(): Locale {
+  const {locale} = useContext(rootLocaleContext);
+  return locale;
+}
+
+export function useChangeLocale(): Dispatch<Locale> {
+  const {changeLocale} = useContext(rootLocaleContext);
+  return changeLocale;
+}
+
+export function useMessageInventory(): MessageInventory {
+  const {messageInventory} = useContext(rootLocaleContext);
+  return messageInventory;
+}
+
+export function useIntl(): IntlShape {
+  const {intl} = useContext(rootLocaleContext);
+  return intl;
+}
+
+export function useTheme(): string {
+  const theme = getTheme();
+  return theme;
+}
+
+export function useChangeTheme(): Dispatch<string> {
+  const changeTheme = useCallback(function (theme: string): void {
+    applyTheme(theme);
+  }, []);
+  return changeTheme;
+}
 
 export function useResponsiveDevice(): Device {
   const {device} = useContext(rootOtherContext);

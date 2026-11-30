@@ -6,8 +6,7 @@ import {GLOBALS_UPDATED, SET_GLOBALS} from "storybook/internal/core-events";
 import {addons} from "storybook/preview-api";
 import React, {Fragment, ReactElement, createElement, useEffect, useState} from "react"
 import {Root} from "../source/component"
-import {useChangeLocale} from "../source/hook/locale";
-import {useChangeTheme} from "../source/hook/theme";
+import {useChangeLocale, useChangeTheme} from "../source/component/atom/root/root-hook";
 
 
 const channel = addons.getChannel();

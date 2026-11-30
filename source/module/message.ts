@@ -1,7 +1,11 @@
 //
 
-import type {Locale, MessageInventory, Messages} from "/source/hook/locale";
+import {AsyncOrSync} from "ts-essentials";
 
+
+export type Locale = string;
+export type Messages = Record<string, string>;
+export type MessageInventory = Record<Locale, Messages | (() => AsyncOrSync<Messages>)>;
 
 export async function getMessages(messageInventory: MessageInventory, locale: Locale): Promise<Messages> {
   const messages = messageInventory[locale];
