@@ -4,7 +4,6 @@ import merge from "lodash-es/merge";
 import {Fragment, ReactElement, ReactNode, Suspense, useMemo} from "react";
 import {Helmet} from "react-helmet";
 import {useMedia} from "react-use";
-import {RecoilRoot} from "recoil";
 import {InnerRoot} from "/source/component/atom/root/inner-root";
 import {create} from "/source/component/create";
 import {Locale, MessageInventory} from "/source/hook/locale";
@@ -23,7 +22,7 @@ require("simplebar-react/dist/simplebar.min.css");
 export const Root = create(
   require("./root.scss"), "Root",
   function ({
-    messageInventory = {},
+    messageInventory,
     mobileCondition = "(max-width: 767px)",
     colorDefinitions = {},
     styleDefinitions = {},
@@ -31,7 +30,7 @@ export const Root = create(
     initialTheme = "light",
     children
   }: {
-    messageInventory?: MessageInventory,
+    messageInventory: MessageInventory,
     mobileCondition?: string,
     colorDefinitions?: PartialColorDefinitions,
     styleDefinitions?: PartialStyleDefinitions,
@@ -55,18 +54,16 @@ export const Root = create(
           <style>{styleDefinitionsVarCss}</style>
         </Helmet>
         <Suspense fallback={<div/>}>
-          <RecoilRoot override={false}>
-            <InnerRoot
-              messageInventory={messageInventory}
-              device={device}
-              colorDefinitions={fullColorDefinitions}
-              styleDefinitions={fullStyleDefinitions}
-              initialLocale={initialLocale}
-              initialTheme={initialTheme}
-            >
-              {children}
-            </InnerRoot>
-          </RecoilRoot>
+          <InnerRoot
+            messageInventory={messageInventory}
+            device={device}
+            colorDefinitions={fullColorDefinitions}
+            styleDefinitions={fullStyleDefinitions}
+            initialLocale={initialLocale}
+            initialTheme={initialTheme}
+          >
+            {children}
+          </InnerRoot>
         </Suspense>
       </Fragment>
     );

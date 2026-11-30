@@ -1,13 +1,13 @@
 //
 
-import {ReactElement, ReactNode, useEffect, useMemo, useState} from "react";
-import {RootContextProvider} from "/source/component/atom/root/root-context";
+import {ReactElement, ReactNode, useEffect, useMemo} from "react";
 import {AlertGlobalProvider} from "/source/component/compound/alert/alert-global-context";
 import {ToastGlobalProvider} from "/source/component/compound/toast/toast-global-context";
 import {create} from "/source/component/create";
-import {Locale, MessageInventory, useInitializeLocale, useSetMessageInventory} from "/source/hook/locale";
-import {useInitializeTheme} from "/source/hook/theme";
+import {Locale, MessageInventory} from "/source/hook/locale";
 import {ColorDefinitions, Device, StyleDefinitions} from "/source/module";
+import {RootLocaleContextProvider, useInitializeLocale, useRootLocaleContextValue} from "./root-locale-context";
+import {RootOtherContextProvider, useInitializeTheme} from "./root-other-context";
 
 
 export const InnerRoot = create(
@@ -30,31 +30,26 @@ export const InnerRoot = create(
     children: ReactNode
   }): ReactElement {
 
-    const [ready, setReady] = useState(false);
-
-    const setMessageInventory = useSetMessageInventory();
-    useInitializeTheme(initialTheme);
+    const localeContextValue = useRootLocaleContextValue(initialLocale, messageInventory);
     useInitializeLocale(initialLocale);
-
-    useEffect(() => {
-      setMessageInventory(messageInventory);
-      setReady(true);
-    }, [messageInventory, setMessageInventory]);
+    useInitializeTheme(initialTheme);
 
     useEffect(() => {
       document.documentElement.setAttribute("data-device", device);
     }, [device]);
 
     return (
-      <RootContextProvider value={useMemo(() => ({device, colorDefinitions, styleDefinitions}), [device, colorDefinitions, styleDefinitions])}>
-        {(ready) && (
-          <ToastGlobalProvider>
-            <AlertGlobalProvider>
-              {children}
-            </AlertGlobalProvider>
-          </ToastGlobalProvider>
+      <RootOtherContextProvider value={useMemo(() => ({device, colorDefinitions, styleDefinitions}), [device, colorDefinitions, styleDefinitions])}>
+        {(localeContextValue !== null) && (
+          <RootLocaleContextProvider value={localeContextValue}>
+            <ToastGlobalProvider>
+              <AlertGlobalProvider>
+                {children}
+              </AlertGlobalProvider>
+            </ToastGlobalProvider>
+          </RootLocaleContextProvider>
         )}
-      </RootContextProvider>
+      </RootOtherContextProvider>
     );
 
   }

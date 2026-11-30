@@ -1,25 +1,17 @@
 //
 
-import {useCallback, useEffect} from "react";
+import {useCallback} from "react";
+import {applyTheme, getTheme} from "/source/component/atom/root/root-other-context";
 
 
 export function useTheme(): string {
-  const theme = document.documentElement.dataset.theme ?? "";
+  const theme = getTheme();
   return theme;
 }
 
 export function useChangeTheme(): (theme: string) => void {
   const changeTheme = useCallback(function (theme: string): void {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("zp-theme", theme);
+    applyTheme(theme);
   }, []);
   return changeTheme;
-}
-
-export function useInitializeTheme(initialTheme: string): void {
-  const changeTheme = useChangeTheme();
-  useEffect(() => {
-    const theme = localStorage.getItem("zp-theme") ?? initialTheme;
-    changeTheme(theme);
-  }, [initialTheme, changeTheme]);
 }
