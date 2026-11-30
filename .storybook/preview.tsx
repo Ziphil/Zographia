@@ -100,7 +100,7 @@ export const preview = {
     },
     (story) => {
       return (
-        <Root messageInventory={{}}>
+        <Root>
           {createElement(story)}
         </Root>
       )

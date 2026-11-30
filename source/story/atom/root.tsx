@@ -19,7 +19,6 @@ export const basic = {
   ...template,
   name: "基本",
   args: {
-    messageInventory: {},
     children: null
   }
 } as Story;
