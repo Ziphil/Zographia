@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
 import {faCircleInfo} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import dayjs from "dayjs";
 import {useCallback} from "react";
 import {Button, GeneralIcon, Toast, ToastBody, ToastContent, ToastIconContainer, ToastSupplement, useToast} from "/source/component";

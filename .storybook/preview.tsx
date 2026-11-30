@@ -1,9 +1,9 @@
 //
 
-import {Preview} from "@storybook/react";
-import {Title, Subtitle, Description, Controls, Stories, ArgsTable} from "@storybook/blocks";
-import {GLOBALS_UPDATED, SET_GLOBALS} from "@storybook/core-events";
-import {addons} from "@storybook/preview-api";
+import {ArgTypes, Description, Stories, Title} from "@storybook/addon-docs/blocks";
+import {Preview} from "@storybook/react-webpack5";
+import {GLOBALS_UPDATED, SET_GLOBALS} from "storybook/internal/core-events";
+import {addons} from "storybook/preview-api";
 import React, {Fragment, ReactElement, createElement, useEffect, useState} from "react"
 import {Root} from "../source/component"
 import {useChangeLocale} from "../source/hook/locale";
@@ -21,6 +21,7 @@ function applyTheme(theme: string | undefined): void {
 }
 
 export const preview = {
+  tags: ["autodocs"],
   parameters: {
     actions: {
       argTypesRegex: "^on[A-Z].*"
@@ -36,7 +37,7 @@ export const preview = {
         <Fragment>
           <Title/>
           <Description/>
-          <ArgsTable/>
+          <ArgTypes/>
           <Stories/>
         </Fragment>
       ),

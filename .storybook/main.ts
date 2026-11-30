@@ -1,9 +1,9 @@
 // @ts-nocheck
 
 import type {StorybookConfig} from "@storybook/react-webpack5";
-import {readCsf} from "@storybook/csf-tools";
-import {Indexer} from "@storybook/types"
 import pathUtil from "path";
+import {readCsf} from "storybook/internal/csf-tools";
+import type {Indexer} from "storybook/internal/types";
 
 
 const config = {
@@ -15,8 +15,7 @@ const config = {
     "../source/story/document/**/*.@(mdx)",
   ],
   addons: [
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
+    "@storybook/addon-docs",
     "@storybook/addon-links",
   ],
   framework: {
@@ -24,10 +23,10 @@ const config = {
     options: {},
   },
   docs: {
-    autodocs: true,
     defaultName: "ドキュメント"
   },
   typescript: {
+    reactDocgen: "react-docgen-typescript"
   },
   webpackFinal: async (config, options) => {
     const modifiedConfig = {
@@ -40,7 +39,8 @@ const config = {
             test: /\.tsx?$/,
             exclude: /node_modules/,
             use: {
-              loader: "ts-loader"
+              loader: "ts-loader",
+              options: {transpileOnly: true}
             }
           },
           {
@@ -84,15 +84,14 @@ const config = {
       }
     };
     return modifiedConfig;
+  },
+  "experimental_indexers": async (indexers: Array<Indexer>): Promise<Array<Indexer>> => {
+    const indexer = {
+      test: /story\/(atom|compound|test)\/(.+)\.tsx?$/,
+      createIndex: (fileName, options) => readCsf(fileName, options).then((file) => file.parse().indexInputs),
+    } as Indexer;
+    return [...indexers, indexer];
   }
 } as StorybookConfig;
-
-config["experimental_indexers"] = function (indexers: Array<Indexer>, option: any): Array<Indexer> {
-  const indexer = {
-    test: /story\/(atom|compound|test)\/(.+)\.tsx?$/,
-    createIndex: (fileName, options) => readCsf(fileName, options).then((file) => file.parse().indexInputs),
-  } as Indexer;
-  return [...indexers, indexer];
-}
 
 export default config;

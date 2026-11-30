@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-closing-tag-location */
 
 import {faCheck} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {Badge, BadgeIconbag, GeneralIcon} from "/source/component";
 import {createChildren} from "/source/util/children";
 

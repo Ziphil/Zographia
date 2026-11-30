@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-tag-location */
 
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import dedent from "ts-dedent";
 import {Markdown} from "/source/component";
 import {restrictWidth} from "/source/story/decorator/width";

@@ -1,6 +1,6 @@
 //
 
-import {StoryObj as Story} from "@storybook/react";
+import {StoryObj as Story} from "@storybook/react-webpack5";
 import {ReactElement, createElement} from "react";
 import {ValueOf} from "ts-essentials";
 

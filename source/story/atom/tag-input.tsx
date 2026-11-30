@@ -1,9 +1,9 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks, react/jsx-closing-bracket-location */
 
-import {action} from "@storybook/addon-actions";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {useState} from "react";
 import {Controller, useForm} from "react-hook-form";
+import {action} from "storybook/actions";
 import {Button, SuggestionSpec, TagInput} from "/source/component";
 import {restrictWidth} from "/source/story/decorator/width";
 

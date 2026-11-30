@@ -177,7 +177,7 @@ function getAllStyleRules(): Array<CSSStyleRule> {
       return [];
     }
   });
-  const styleRules = rules.filter((rule) => rule instanceof CSSStyleRule) as Array<CSSStyleRule>;
+  const styleRules = rules.filter((rule) => rule instanceof CSSStyleRule);
   return styleRules;
 }
 

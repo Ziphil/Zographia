@@ -1,9 +1,9 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
-import {action} from "@storybook/addon-actions";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
+import {action} from "storybook/actions";
 import {Button, Radio} from "/source/component";
 
 

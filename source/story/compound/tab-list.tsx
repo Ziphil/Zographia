@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
 import {faCat, faCatSpace, faFish, faRabbit} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {useState} from "react";
 import {GeneralIcon, Tab, TabIconbag, TabList} from "/source/component";
 import {createChildren} from "/source/util/children";
