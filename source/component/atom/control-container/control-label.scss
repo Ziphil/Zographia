@@ -4,13 +4,11 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("gray", 7)};
-  }
+  --text-color: #{single-color("text-label")};
 }
 
 .root {
-  @include bold-font;
   font-size: 3.5zu;
+  font-weight: bold;
   color: var(--text-color);
 }

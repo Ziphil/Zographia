@@ -4,10 +4,8 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("gray", 5)};
-    --border-color: #{leveled-color("gray", 1)};
-  }
+  --text-color: #{single-color("text-muted")};
+  --border-color: #{single-color("border")};
 }
 
 .root {
@@ -15,7 +13,7 @@
   padding-block: 3zu;
   padding-inline: 3zu;
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   border: solid 1zx var(--border-color);
   display: flex;
   flex-direction: column;

@@ -7,7 +7,7 @@
   padding-inline: 2zu;
   padding-block: 1.5zu;
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   line-height: 1;
   display: flex;
   align-items: center;
@@ -24,14 +24,15 @@
     border: solid 1zx var(--border-color);
   }
   &[data-current] {
-    @include bold-font;
+    font-weight: bold;
     border: solid 1zx var(--border-color);
   }
   &:hover:not(:disabled) {
     color: var(--hover-text-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
     z-index: 1;
   }
 }

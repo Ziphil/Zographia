@@ -4,7 +4,7 @@
 
 
 :global(.markdown-inner):not([data-unstyled~="li"]) .root {
-  column-gap: var(--glob-blank-gap);
+  column-gap: space("blank");
   list-style: none;
   display: flex;
   align-items: baseline;
@@ -25,7 +25,7 @@
   inset-block-end: 2zx;
   color: var(--marker-color);
   border: solid 1zx var(--marker-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   line-height: 1;
   display: inline-flex;
   align-items: center;

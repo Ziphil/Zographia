@@ -3,7 +3,7 @@
 import dayjs, {Dayjs} from "dayjs";
 import {ReactNode, useCallback, useMemo} from "react";
 import {Primitive} from "ts-essentials";
-import {useIntl} from "/source/hook/locale";
+import {useIntl} from "/source/component/atom/root/root-hook";
 
 
 export function useTrans(scope?: string): TransCallbacks {

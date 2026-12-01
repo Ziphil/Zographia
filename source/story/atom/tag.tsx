@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-closing-tag-location */
 
 import {faCat} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {GeneralIcon, Tag, TagCloseButton, TagIconbag} from "/source/component";
 import {createChildren} from "/source/util/children";
 

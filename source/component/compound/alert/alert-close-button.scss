@@ -4,11 +4,8 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{single-color("white")};
-    --hover-text-color: #{leveled-color("primary", 0)};
-    --focus-color: #{single-color("white", var(--glob-focus-alpha))};
-  }
+  --text-color: #{single-color("text-overlay")};
+  --hover-text-color: #{single-color("text-overlay-hover")};
 }
 
 .root {
@@ -16,7 +13,7 @@
   inset-block-start: -6zu;
   font-size: 4zu;
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,10 +24,11 @@
     color: var(--hover-text-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring-overlay");
+    outline-offset: 1zx;
   }
 }
 
 .icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }

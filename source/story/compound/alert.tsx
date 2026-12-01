@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
 import {faCheck, faCircleInfo, faClose, faExclamationTriangle, faTrashAlt} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import dayjs from "dayjs";
 import {useCallback} from "react";
 import {

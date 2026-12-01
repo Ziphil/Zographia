@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("gray", 5)};
-  }
+  --text-color: #{single-color("text-muted")};
 }
 
 .root {

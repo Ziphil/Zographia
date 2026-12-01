@@ -4,13 +4,5 @@
 
 
 .root {
-  @include theme("light") {
-    @include schemify using ($scheme) {
-      --icon-color: #{leveled-color($scheme, 5)};
-    }
-  }
-}
-
-.root {
-  padding-inline: var(--glob-page-horizontal-padding);
+  padding-inline: space("page-horizontal");
 }

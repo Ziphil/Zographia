@@ -1,8 +1,8 @@
 /* eslint-disable react/jsx-closing-tag-location */
 
 import {faCat, faExclamation} from "@fortawesome/sharp-regular-svg-icons";
-import {action} from "@storybook/addon-actions";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
+import {action} from "storybook/actions";
 import {GeneralIcon, Menu, MenuItem, MenuItemIconbag, MenuSeparator} from "/source/component";
 import {createChildren} from "/source/util/children";
 

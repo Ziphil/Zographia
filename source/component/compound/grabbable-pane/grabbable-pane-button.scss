@@ -7,7 +7,7 @@
   padding-block: 0.5zu;
   font-size: 3.5zu;
   color: var(--button-text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -20,7 +20,8 @@
     color: var(--hover-button-text-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled {
     opacity: 0;

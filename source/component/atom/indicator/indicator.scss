@@ -5,12 +5,8 @@
 
 
 .root {
-  @include theme("light") {
-    @include schemify using ($scheme) {
-      --background-color: #{leveled-color($scheme, 5)};
-      --indicator-background-color: #{leveled-color($scheme, 5, 0.7)};
-    }
-  }
+  --background-color: #{leveled-color("scheme", "surface-solid")};
+  --indicator-background-color: #{alpha(leveled-color("scheme", "surface-solid"), 0.75)};
 }
 
 .root {
@@ -23,7 +19,7 @@
       height: 2zu;
       inset-block-start: -1zu;
       inset-inline-end: -1zu;
-      border-radius: 2zu;
+      border-radius: border-radius("max");
       background-color: var(--background-color);
       content: "";
       position: absolute;

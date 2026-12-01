@@ -1,7 +1,6 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {useId} from "@floating-ui/react";
-import {ReactElement, ReactNode, useMemo} from "react";
+import {ReactElement, ReactNode, useId, useMemo} from "react";
 import {create} from "/source/component/create";
 import {RadioGroupContextProvider} from "./radio-group-context";
 

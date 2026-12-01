@@ -4,21 +4,19 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("white")};
-    --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
-    --loading-icon-color: #{leveled-color("gray", 5)};
-  }
+  --background-color: #{single-color("surface-panel")};
+  --border-color: #{single-color("border")};
+  --box-shadow-color: #{single-color("shadow")};
+  --loading-icon-color: #{single-color("text-muted")};
 }
 
 .root {
   min-width: 32zu;
   max-height: 64zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   opacity: 0;
   display: flex;
   flex-direction: column;

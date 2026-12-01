@@ -4,15 +4,11 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("white")};
-    --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
-    @include schemify using ($scheme) {
-      --supplement-text-color: #{leveled-color("gray", 5)};
-      --icon-color: #{leveled-color($scheme, 5)};
-    }
-  }
+  --background-color: #{single-color("surface-panel")};
+  --border-color: #{single-color("border")};
+  --box-shadow-color: #{single-color("shadow")};
+  --supplement-text-color: #{single-color("text-muted")};
+  --icon-color: #{leveled-color("scheme", "text")};
 }
 
 .root {
@@ -21,10 +17,10 @@
   padding-inline-end: 3zu;
   padding-inline-start: 5zu;
   column-gap: 3zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   background-color: var(--background-color);
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   display: flex;
   box-sizing: border-box;
   position: relative;
@@ -34,8 +30,8 @@
     inset-block-end: 0zx;
     inset-inline-start: -1zx;
     inline-size: 2zu;
-    border-start-start-radius: var(--glob-border-radius);
-    border-end-start-radius: var(--glob-border-radius);
+    border-start-start-radius: border-radius("normal");
+    border-end-start-radius: border-radius("normal");
     background-color: var(--icon-color);
     flex: 0 0 auto;
     content: "";

@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {Fragment, useState} from "react";
 import {Button, Modal, ModalPane} from "/source/component";
 

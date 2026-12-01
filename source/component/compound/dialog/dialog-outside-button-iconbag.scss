@@ -4,6 +4,6 @@
 
 
 .root {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
   flex: 0 0 auto;
 }

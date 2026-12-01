@@ -19,7 +19,7 @@ export const Popover = create(
     children,
     className
   }: {
-    trigger?: ReactElement,
+    trigger?: ReactElement<any>,
     triggerType?: "click" | "focus" | "hover",
     triggerRest?: number | null,
     placement?: Placement,

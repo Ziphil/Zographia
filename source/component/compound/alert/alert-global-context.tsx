@@ -7,7 +7,7 @@ import {create} from "/source/component/create";
 
 export type AlertGlobalContextValue = {
   setOpen: Dispatch<SetStateAction<boolean>>,
-  setAlertElement: Dispatch<SetStateAction<ReactElement | null>>
+  setAlertElement: Dispatch<SetStateAction<ReactElement<any> | null>>
 };
 
 export const alertGlobalContext = createContext<AlertGlobalContextValue>({
@@ -26,7 +26,7 @@ export const AlertGlobalProvider = create(
   }): ReactElement {
 
     const [open, setOpen] = useState(false);
-    const [alertElement, setAlertElement] = useState<ReactElement | null>(null);
+    const [alertElement, setAlertElement] = useState<ReactElement<any> | null>(null);
 
     return (
       <AlertGlobalContextProvider value={useMemo(() => ({setOpen, setAlertElement}), [setOpen, setAlertElement])}>

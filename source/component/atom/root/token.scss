@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+@use "sass:math" as *;
+@use "/source/component/function.scss" as *;
+
+
+:root {
+  // スペーシング
+  --zog-space-blank: #{div(5, 16) * 1em};
+  // 角丸半径
+  --zog-border-radius-normal: 2zx;
+  --zog-border-radius-max: 10000px;
+  // 影の設定
+  --zog-shadow-setting-box: 0zx 1zx 2zx;
+  --zog-shadow-setting-stain: inset 0zx 0zx 16zx;
+  --zog-shadow-setting-floating: 0zx 2zx 8zx;
+  // 行間
+  --zog-line-height-narrowest: #{1 + div(2, 8)};
+  --zog-line-height-narrow: #{1 + div(3, 8)};
+  --zog-line-height-normal: #{1 + div(4, 8)};
+  --zog-line-height-wide: #{1 + div(5, 8)};
+  --zog-line-height-widest: #{1 + div(6, 8)};
+}

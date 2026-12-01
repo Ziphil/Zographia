@@ -1,17 +1,18 @@
-import {Children, ReactElement, cloneElement} from "react";
-import {isElement, isFragment} from "react-is";
+//
+
+import {Children, Fragment, ReactElement, ReactNode, cloneElement, isValidElement} from "react";
 
 
-export const createChildren = (element: ReactElement): Array<ReactElement> => {
-  if (isFragment(element)) {
+export const createChildren = (element: ReactElement<{children?: ReactNode}>): Array<ReactNode> => {
+  if (element.type === Fragment) {
     const elements = Children.map(element.props.children, (element, index) => {
-      if (isElement(element)) {
+      if (isValidElement(element)) {
         return cloneElement(element, {key: index});
       } else {
         return element;
       }
     });
-    return elements;
+    return elements ?? [];
   } else {
     throw new Error();
   }

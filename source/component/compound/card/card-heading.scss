@@ -4,13 +4,11 @@
 
 
 .root {
-  @include theme("light") {
-    --text-color: #{leveled-color("secondary", 5)};
-  }
+  --text-color: #{leveled-color("secondary", "text-heading")};
 }
 
 .root {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--text-color);
 }

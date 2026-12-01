@@ -4,24 +4,20 @@
 
 
 .root {
-  @include theme("light") {
-    &:not([data-selected]) {
-      --text-color: #{leveled-color("gray", 5)};
-      --highlight-color: #{leveled-color("gray", 1)};
-      --focus-color: #{leveled-color("gray", 5, var(--glob-focus-alpha))};
-    }
-    &[data-selected] {
-      --text-color: var(--selected-text-color);
-      --highlight-color: var(--selected-highlight-color);
-      --focus-color: var(--selected-focus-color);
-    }
+  &:not([data-selected]) {
+    --text-color: #{single-color("text-muted")};
+    --highlight-color: #{single-color("border")};
+  }
+  &[data-selected] {
+    --text-color: var(--selected-text-color);
+    --highlight-color: var(--selected-highlight-color);
   }
 }
 
 .root {
   padding-block-end: 2zu;
-  border-start-start-radius: var(--glob-border-radius);
-  border-start-end-radius: var(--glob-border-radius);
+  border-start-start-radius: border-radius("normal");
+  border-start-end-radius: border-radius("normal");
   border-block-end: solid 1zu transparent;
   display: grid;
   align-items: center;
@@ -36,7 +32,8 @@
     border-block-end-color: var(--highlight-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
 }
 
@@ -52,7 +49,7 @@
 }
 
 .active {
-  @include bold-font;
+  font-weight: bold;
   color: var(--text-color);
   grid-area: 1 / 1;
   transition: 0.1s opacity;

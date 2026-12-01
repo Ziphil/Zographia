@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {Card, CardBody, List, ListBody, ListEmptyView, ListLoadingView, ListPagination} from "/source/component";
 import {restrictWidth} from "/source/story/decorator/width";
 

@@ -4,15 +4,13 @@
 
 
 .root {
-  @include theme("light") {
-    --heading-text-color: #{leveled-color("primary", 5)};
-    --marker-color: #{leveled-color("gray", 5)};
-    --block-background-color: #{leveled-color("gray", 1)};
-    --table-border-color: #{leveled-color("gray", 1)};
-    --blockquote-border-color: #{leveled-color("gray", 1)};
-    --line-height: #{var(--glob-line-height)};
-    --pre-line-height: #{var(--glob-line-height-narrow)};
-  }
+  --heading-text-color: #{leveled-color("primary", "text-heading")};
+  --marker-color: #{single-color("text-muted")};
+  --block-background-color: #{single-color("border")};
+  --table-border-color: #{single-color("border")};
+  --blockquote-border-color: #{single-color("border")};
+  --line-height: #{line-height("normal")};
+  --pre-line-height: #{line-height("narrow")};
   &[data-compact] {
     --row-gap: 2zu;
   }
@@ -62,12 +60,12 @@
 .inner:not([data-unstyled~="code"]) code {
   padding-inline: 1zu;
   font-size: 3.5zu;
-  font-family: var(--glob-font-family-monospace);
-  font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
+  font-family: font-family("monospace");
+  font-feature-settings: font-feature-settings("monospace") !important;
   white-space: pre;
   text-autospace: no-autospace;
   background-color: var(--block-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="img"]) img {
@@ -85,8 +83,8 @@
 }
 
 .inner:not([data-unstyled~="h2"]) :is(h1, h2) {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--heading-text-color);
   margin-block-end: calc(1zu - extrusion(var(--line-height)) * (1 - 4 / 6));
   &:not(:first-child) {
@@ -95,8 +93,8 @@
 }
 
 .inner:not([data-unstyled~="h3"]) :is(h3, h4, h5, h6) {
-  @include bold-font;
   font-size: 5zu;
+  font-weight: bold;
   color: var(--heading-text-color);
   margin-block-end: calc(1zu - extrusion(var(--line-height)) * (1 - 4 / 5));
   &:not(:first-child) {
@@ -128,13 +126,13 @@
   padding-block: calc(2zu - extrusion(var(--pre-line-height)));
   padding-inline: 2zu;
   font-size: 3.5zu;
-  font-family: var(--glob-font-family-monospace);
-  font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
+  font-family: font-family("monospace");
+  font-feature-settings: font-feature-settings("monospace") !important;
   white-space: pre;
   text-autospace: no-autospace;
   line-height: var(--pre-line-height);
   background-color: var(--block-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   overflow-x: auto;
   >code {
     font-size: inherit;
@@ -147,7 +145,7 @@
 }
 
 .inner:not([data-unstyled~="table"]) table {
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   border-spacing: 0zu;
   border-collapse: separate;
   align-self: center;
@@ -175,17 +173,17 @@
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:first-child {
-  border-start-start-radius: var(--glob-border-radius);
+  border-start-start-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) thead tr:first-child >*:last-child {
-  border-start-end-radius: var(--glob-border-radius);
+  border-start-end-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:first-child {
-  border-end-start-radius: var(--glob-border-radius);
+  border-end-start-radius: border-radius("normal");
 }
 
 .inner:not([data-unstyled~="td"]) tbody tr:last-child >*:last-child {
-  border-end-end-radius: var(--glob-border-radius);
+  border-end-end-radius: border-radius("normal");
 }

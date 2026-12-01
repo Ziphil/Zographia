@@ -44,7 +44,7 @@ export const AsyncSelect = create(
     loadDuration?: number,
     onSet?: (value: V) => unknown,
     renderLabel: (value: G) => ReactNode,
-    children: (value: V) => ReactElement,
+    children: (value: V) => ReactElement<any>,
     className?: string
   } & AdditionalProps): ReactElement {
 

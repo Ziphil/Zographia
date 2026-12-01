@@ -1,7 +1,7 @@
 //
 
 import {faUser} from "@fortawesome/sharp-regular-svg-icons";
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {Avatar, AvatarFallbackIconContainer, AvatarFallbackLetter, GeneralIcon} from "/source/component";
 
 

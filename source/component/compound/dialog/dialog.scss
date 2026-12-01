@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --footer-background-color: #{single-color("white")};
-  }
+  --footer-background-color: #{single-color("surface-panel")};
   &[data-height="fit"] {
     --pane-max-width: 160zu;
     --pane-height: auto;
@@ -14,7 +12,7 @@
     --pane-padding-inline: 6zu;
     --footer-padding-block: 3zu;
     --overlay-padding-block-end: 6zu;
-    --overlay-padding-inline: var(--glob-page-horizontal-padding);
+    --overlay-padding-inline: #{space("page-horizontal")};
   }
   &[data-height="full"] {
     --pane-height: 100%;
@@ -24,12 +22,12 @@
       --pane-padding-inline: 8zu;
       --footer-padding-block: 3zu;
       --overlay-padding-block-end: 6zu;
-      --overlay-padding-inline: var(--glob-page-horizontal-padding);
+      --overlay-padding-inline: #{space("page-horizontal")};
     }
     @include device("mobile") {
       --pane-max-width: 100%;
       --pane-padding-block: 8zu;
-      --pane-padding-inline: var(--glob-page-horizontal-padding);
+      --pane-padding-inline: #{space("page-horizontal")};
       --footer-padding-block: 3zu;
       --overlay-padding-block-end: 0zu;
       --overlay-padding-inline: 0zu;

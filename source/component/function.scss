@@ -3,28 +3,52 @@
 @use "sass:math" as *;
 
 
-@function leveled-color($scheme, $level, $alpha: null) {
-  @if $alpha != null {
-    @return rgb(var(#{"--glob-color-" + $scheme + "-" + $level}), $alpha);
-  } @else {
-    @return rgb(var(#{"--glob-color-" + $scheme + "-" + $level}));
-  }
+@function leveled-color($scheme, $level) {
+  @return var(#{"--zog-color-" + $scheme + "-" + $level});
 }
 
-@function single-color($scheme, $alpha: null) {
-  @if $alpha != null {
-    @return rgb(var(#{"--glob-color-" + $scheme}), $alpha);
-  } @else {
-    @return rgb(var(#{"--glob-color-" + $scheme}));
-  }
+@function single-color($scheme) {
+  @return var(#{"--zog-color-" + $scheme});
+}
+
+@function space($kind) {
+  @return var(#{"--zog-space-" + $kind});
+}
+
+@function border-radius($kind) {
+  @return var(#{"--zog-border-radius-" + $kind});
+}
+
+@function shadow-setting($kind) {
+  @return var(#{"--zog-shadow-setting-" + $kind});
+}
+
+@function line-height($kind) {
+  @return var(#{"--zog-line-height-" + $kind});
+}
+
+@function font-family($kind) {
+  @return var(#{"--zog-font-family-" + $kind});
+}
+
+@function font-feature-settings($kind) {
+  @return var(#{"--zog-font-feature-settings-" + $kind});
+}
+
+@function background-image($kind) {
+  @return var(#{"--zog-background-image-" + $kind});
+}
+
+@function alpha($color, $alpha) {
+  @return color-mix(in srgb, #{$color}, transparent calc((1 - #{$alpha}) * 100%));
 }
 
 @function zu($value) {
-  @return div($value * 4, 16) * 1rem;
+  @return #{div($value * 4, 16) * 1rem};
 }
 
 @function zx($value) {
-  @return div($value * 1, 16) * 1rem;
+  @return #{div($value * 1, 16) * 1rem};
 }
 
 @function extrusion($line-height) {
@@ -50,37 +74,19 @@
   }
 }
 
-@mixin schemify {
-  @each $scheme in "primary", "secondary", "blue", "red", "green", "yellow", "purple", "cyan", "orange", "gray" {
-    &[data-scheme="#{$scheme}"] {
-      @content($scheme);
-    }
-  }
-}
-
-@mixin normal-font {
-  font-family: var(--glob-font-family);
-  font-weight: normal;
-}
-
-@mixin bold-font {
-  font-family: var(--glob-font-family-bold);
-  font-weight: bold;
-}
-
 @mixin line-height($line-height, $additional-margin: 0em) {
   line-height: $line-height;
   &::before {
     width: zu(0);
     height: zu(0);
-    margin-block-start: calc((1em - 1lh) * 0.5 + $additional-margin);
+    margin-block-start: calc((1em - 1lh) / 2 + $additional-margin);
     display: block;
     content: "";
   }
   &::after {
     width: zu(0);
     height: zu(0);
-    margin-block-end: calc((1em - 1lh) * 0.5 + $additional-margin);
+    margin-block-end: calc((1em - 1lh) / 2 + $additional-margin);
     display: block;
     content: "";
   }
@@ -91,14 +97,14 @@
   &::before {
     width: zu(0);
     height: zu(0);
-    margin-block-start: calc((1em - #{$line-height}) * 0.5 + $additional-margin);
+    margin-block-start: calc((1em - #{$line-height}) / 2 + $additional-margin);
     display: block;
     content: "";
   }
   &::after {
     width: zu(0);
     height: zu(0);
-    margin-block-end: calc((1em - #{$line-height}) * 0.5 + $additional-margin);
+    margin-block-end: calc((1em - #{$line-height}) / 2 + $additional-margin);
     display: block;
     content: "";
   }
@@ -112,18 +118,18 @@
 }
 
 @mixin control-group-vars {
-  --left-border-radius: #{var(--glob-border-radius)};
-  --right-border-radius: #{var(--glob-border-radius)};
+  --left-border-radius: #{border-radius("normal")};
+  --right-border-radius: #{border-radius("normal")};
   --right-border-width: #{zx(1)};
   :global(.control-group) >& {
     &:first-child {
-      --left-border-radius: #{var(--glob-border-radius)};
+      --left-border-radius: #{border-radius("normal")};
     }
     &:not(:first-child) {
       --left-border-radius: #{zu(0)};
     }
     &:last-child {
-      --right-border-radius: #{var(--glob-border-radius)};
+      --right-border-radius: #{border-radius("normal")};
     }
     &:not(:last-child) {
       --right-border-radius: #{zu(0)};

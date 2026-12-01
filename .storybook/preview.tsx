@@ -1,14 +1,26 @@
 //
 
-import {Preview} from "@storybook/react";
-import {Title, Subtitle, Description, Controls, Stories, ArgsTable} from "@storybook/blocks";
+import {ArgTypes, Description, Stories, Title} from "@storybook/addon-docs/blocks";
+import {Preview} from "@storybook/react-webpack5";
+import {GLOBALS_UPDATED, SET_GLOBALS} from "storybook/internal/core-events";
+import {addons} from "storybook/preview-api";
 import React, {Fragment, ReactElement, createElement, useEffect, useState} from "react"
 import {Root} from "../source/component"
-import {useChangeLocale} from "../source/hook/locale";
-import {useChangeTheme} from "../source/hook/theme";
+import {useChangeLocale, useChangeTheme} from "../source/component/atom/root/root-hook";
 
+
+const channel = addons.getChannel();
+channel.on(SET_GLOBALS, ({globals}) => applyTheme(globals.theme));
+channel.on(GLOBALS_UPDATED, ({globals}) => applyTheme(globals.theme));
+
+function applyTheme(theme: string | undefined): void {
+  const actualTheme = theme ?? "light";
+  document.documentElement.dataset.theme = actualTheme;
+  localStorage.setItem("zp-theme", actualTheme);
+}
 
 export const preview = {
+  tags: ["autodocs"],
   parameters: {
     actions: {
       argTypesRegex: "^on[A-Z].*"
@@ -24,7 +36,7 @@ export const preview = {
         <Fragment>
           <Title/>
           <Description/>
-          <ArgsTable/>
+          <ArgTypes/>
           <Stories/>
         </Fragment>
       ),

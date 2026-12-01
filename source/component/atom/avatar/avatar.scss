@@ -6,7 +6,7 @@
 .root {
   width: 1.125em;
   height: 1.125em;
-  border-radius: 100%;
+  border-radius: border-radius("max");
   display: inline-block;
   overflow: hidden;
   position: relative;
@@ -18,7 +18,7 @@
   }
   &::after {
     inset: 0zu;
-    border-radius: 100%;
+    border-radius: border-radius("max");
     box-shadow: inset 0zx 0zx 0zx 1zx hsl(0, 0%, 85%);
     mix-blend-mode: multiply;
     position: absolute;

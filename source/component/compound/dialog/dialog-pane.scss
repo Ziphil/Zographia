@@ -4,14 +4,8 @@
 
 
 .root {
-  @include theme("light") {
-    --background-color: #{single-color("background-light")};
-    --stain-color: #{single-color("stain-light", 0.1)};
-  }
-  @include theme("dark") {
-    --background-color: #{single-color("background-dark")}; 
-    --stain-color: #{single-color("stain-dark", 0.2)};
-  }
+  --background-color: #{single-color("background")};
+  --stain-color: #{single-color("stain")};
 }
 
 .root {
@@ -19,9 +13,9 @@
   max-width: var(--pane-max-width);
   height: var(--pane-height);
   background-color: var(--background-color);
-  background-image: var(--glob-noise-background-image);
-  box-shadow: var(--glob-stain-shadow-setting) var(--stain-color);
-  border-radius: var(--glob-border-radius);
+  background-image: background-image("noise");
+  box-shadow: shadow-setting("stain") var(--stain-color);
+  border-radius: border-radius("normal");
   display: flex;
   flex-direction: column;
   box-sizing: border-box;

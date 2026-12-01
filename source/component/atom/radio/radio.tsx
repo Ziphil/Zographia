@@ -1,7 +1,6 @@
 //
 
-import {useId} from "@floating-ui/react";
-import {ChangeEvent, ForwardedRef, ReactElement, useCallback, useContext} from "react";
+import {ChangeEvent, ForwardedRef, ReactElement, useCallback, useContext, useId} from "react";
 import {radioGroupContext} from "/source/component/atom/radio-group/radio-group-context";
 import {createWithRef} from "/source/component/create";
 import {AdditionalProps, aria, data} from "/source/module/data";
@@ -54,7 +53,7 @@ export const Radio = createWithRef(
     }, [value, groupSpec, onSet, onChange]);
 
     return (
-      <div styleName="root" className={className} {...data({error})}>
+      <div styleName="root" className={className} {...data({error, scheme: (error) ? "red" : "primary"})}>
         <input
           styleName="input"
           type="radio"

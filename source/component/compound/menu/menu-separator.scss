@@ -4,9 +4,7 @@
 
 
 .root {
-  @include theme("light") {
-    --border-color: #{leveled-color("gray", 1)};
-  }
+  --border-color: #{single-color("border")};
 }
 
 .root {

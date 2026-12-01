@@ -5,46 +5,28 @@
 
 .root {
   @include control-group-vars;
-  @include theme("light") {
-    @include schemify using ($scheme) {
-      &[data-variant="solid"] {
-        --text-color: #{single-color("white")};
-        --border-color: #{leveled-color($scheme, 6)};
-        --hover-border-color: #{leveled-color($scheme, 7)};
-        --background-color: #{leveled-color($scheme, 5)};
-        --hover-background-color: #{leveled-color($scheme, 6)};
-        --background-gradient-color: #{single-color("black", 0.1)};
-      }
-      &[data-variant="light"] {
-        --text-color: #{leveled-color($scheme, 5)};
-        --border-color: #{leveled-color($scheme, 3)};
-        --hover-border-color: #{leveled-color($scheme, 3)};
-        --background-color: #{single-color("white")};
-        --hover-background-color: #{leveled-color($scheme, 0)};
-        --background-gradient-color: #{leveled-color($scheme, 5, 0.1)};
-      }
-      --box-shadow-color: #{leveled-color($scheme, 5, 0.2)};
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
-    }
+  --box-shadow-color: #{leveled-color("scheme", "shadow")};
+  &[data-variant="solid"] {
+    --text-color: #{leveled-color("scheme", "text-solid")};
+    --border-color: #{leveled-color("scheme", "border-solid")};
+    --hover-border-color: #{leveled-color("scheme", "border-solid-hover")};
+    --background-color: #{leveled-color("scheme", "surface-solid")};
+    --hover-background-color: #{leveled-color("scheme", "surface-solid-hover")};
+    --background-gradient-color: #{leveled-color("scheme", "shade-solid")};
+  }
+  &[data-variant="light"] {
+    --text-color: #{leveled-color("scheme", "text-light")};
+    --border-color: #{leveled-color("scheme", "border-light")};
+    --hover-border-color: #{leveled-color("scheme", "border-light-hover")};
+    --background-color: #{leveled-color("scheme", "surface-light")};
+    --hover-background-color: #{leveled-color("scheme", "surface-light-hover")};
+    --background-gradient-color: #{leveled-color("scheme", "shade-light")};
   }
 }
 
 .root-text {
-  @include theme("light") {
-    @include schemify using ($scheme) {
-      --text-color: #{leveled-color($scheme, 5)};
-      --hover-text-color: #{leveled-color($scheme, 6)};
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
-    }
-  }
-}
-
-.root-unstyled {
-  @include theme("light") {
-    @include schemify using ($scheme) {
-      --focus-color: #{leveled-color($scheme, 5, var(--glob-focus-alpha))};
-    }
-  }
+  --text-color: #{leveled-color("scheme", "text-light")};
+  --hover-text-color: #{leveled-color("scheme", "text-light-hover")};
 }
 
 .root {
@@ -55,7 +37,7 @@
   background-color: var(--background-color);
   background-image: linear-gradient(to bottom, transparent, var(--background-gradient-color));
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   line-height: 1;
   text-align: center;
   display: inline-block;
@@ -66,15 +48,16 @@
     background-color: var(--hover-background-color);
     border-color: var(--hover-border-color);
   }
-  &:active {
+  &:active:not(:disabled, [data-loading]) {
     background-image: linear-gradient(to bottom, var(--background-gradient-color), transparent);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled,
   &[data-loading] {
-    box-shadow: var(--glob-box-shadow-setting) transparent;
+    box-shadow: shadow-setting("box") transparent;
     opacity: 0.5;
     cursor: inherit;
   }
@@ -82,7 +65,7 @@
 
 .root-text {
   color: var(--text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   text-decoration-line: underline;
   display: inline;
   position: relative;
@@ -103,7 +86,8 @@
     }
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled,
   &[data-loading] {
@@ -130,7 +114,8 @@
     }
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled,
   &[data-loading] {
@@ -142,7 +127,7 @@
 .loading {
   inset: 0zu;
   background-color: var(--background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   align-items: center;
   justify-content: center;
   display: none;

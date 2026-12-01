@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-tag-location, react-hooks/rules-of-hooks */
 
-import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react";
+import {Meta as RawMeta, StoryObj as RawStory} from "@storybook/react-webpack5";
 import {useState} from "react";
 import {AsyncSelect, AsyncSelectOption, Button} from "/source/component";
 import {restrictWidth} from "/source/story/decorator/width";
