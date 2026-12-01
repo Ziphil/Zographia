@@ -6,6 +6,9 @@
   "homepage": "https://github.com/Ziphil/Zographia",
   "license": "MIT",
   "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "develop": "storybook dev -p 6006",
     "build": "webpack --mode production --config webpack-config.ts && tsc-alias",
