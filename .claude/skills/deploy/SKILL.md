@@ -162,8 +162,9 @@ npm pack --dry-run
 
 **確認する内容**:
 - パッケージのバージョン (出力の `version`) がインクリメント後の `X.Y.Z` になっていること。
-- 含まれるファイルが `package.json`・`README.md`・`dist/` 以下だけであること (`package.json` の `files` で `dist` のみを指定している)。
-- `.npmrc`・`*.env`・`.claude/`・`CLAUDE.md`・`source/` など、公開すべきでないファイルが含まれていないこと。
+- 含まれるファイルが `package.json`・`README.md`・`dist/` 以下・`source/` 以下だけであること (`package.json` の `files` で `dist` と `source` を指定している)。
+  - `source/` は、利用側が `zographia/source/component/function.scss` などの SCSS を直接参照するために公開している。`source/` が含まれていない場合も問題として扱う。
+- `.npmrc`・`*.env`・`.claude/`・`CLAUDE.md` など、公開すべきでないファイルが含まれていないこと。
 
 想定外のファイルが含まれている場合やバージョンが違う場合は、**`npm publish` を実行せず**中断し、出力をユーザーに報告する。
 この時点では `master`・`develop`・タグは既に origin に push 済みで、npm だけ未公開の状態になっていることも併せて伝える。

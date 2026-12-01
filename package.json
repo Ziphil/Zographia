@@ -7,7 +7,8 @@
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "source"
   ],
   "scripts": {
     "develop": "storybook dev -p 6006",
