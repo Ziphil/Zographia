@@ -1,13 +1,14 @@
 {
   "name": "zographia",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "author": "Ziphil",
   "description": "Versatile component library",
   "homepage": "https://github.com/Ziphil/Zographia",
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "source"
   ],
   "scripts": {
     "develop": "storybook dev -p 6006",
