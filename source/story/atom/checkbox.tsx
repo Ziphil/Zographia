@@ -18,14 +18,14 @@ export default {
 const template = {
 } as Story;
 
-export const checked = {
+export const unchecked = {
   ...template,
   name: "チェックなし",
   args: {
     checked: false
   }
 } as Story;
-export const unchecked = {
+export const checked = {
   ...template,
   name: "チェックあり",
   args: {
@@ -39,7 +39,7 @@ export const indeterminate = {
     checked: "indeterminate"
   }
 } as Story;
-export const errorChecked = {
+export const errorUnchecked = {
   ...template,
   name: "エラー＋チェックなし",
   args: {
@@ -47,7 +47,7 @@ export const errorChecked = {
     error: true
   }
 } as Story;
-export const erroUunchecked = {
+export const errorChecked = {
   ...template,
   name: "エラー＋チェックあり",
   args: {
