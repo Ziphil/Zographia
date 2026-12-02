@@ -1,6 +1,6 @@
 //
 
-import "@formatjs/intl-pluralrules/polyfill-force";
+import "@formatjs/intl-pluralrules/polyfill-force.js";
 
 
 export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other";

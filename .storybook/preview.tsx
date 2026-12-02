@@ -42,9 +42,12 @@ export const preview = {
       ),
     }
   },
+  initialGlobals: {
+    locale: "ja",
+    theme: "light"
+  },
   globalTypes: {
     locale: {
-      defaultValue: "ja",
       toolbar: {
         title: "Locale",
         icon: "globe",
@@ -59,7 +62,6 @@ export const preview = {
       },
     },
     theme: {
-      defaultValue: "light",
       toolbar: {
         title: "Theme",
         icon: "paintbrush",
