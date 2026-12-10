@@ -103,7 +103,7 @@ export const FileInput = createWithRef(
           type="button"
           tabIndex={-1}
           onClick={handleClick}
-          {...data({error})}
+          {...data({error, controlGroupItem: true})}
           {...aria({hidden: true})}
         >
           <span styleName="name">{fileNameString}</span>

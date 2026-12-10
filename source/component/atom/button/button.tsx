@@ -85,7 +85,8 @@ export const Button = createWithRef(
           scheme,
           variant,
           size,
-          loading: actualLoading
+          loading: actualLoading,
+          controlGroupItem: true
         })}
         {...aria({
           disabled: disabled || actualLoading

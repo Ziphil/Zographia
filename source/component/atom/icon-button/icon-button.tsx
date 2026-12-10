@@ -85,7 +85,8 @@ export const IconButton = createWithRef(
         {...data({
           scheme,
           variant,
-          loading: actualLoading
+          loading: actualLoading,
+          controlGroupItem: true
         })}
         {...aria({
           disabled: disabled || actualLoading

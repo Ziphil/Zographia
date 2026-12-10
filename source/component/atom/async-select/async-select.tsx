@@ -117,7 +117,7 @@ export const AsyncSelect = create(
     }, []);
 
     return (
-      <div styleName="root" className={className} ref={refs.setReference} {...data({error})}>
+      <div styleName="root" className={className} ref={refs.setReference} {...data({error, controlGroupItem: true})}>
         <div styleName="container">
           <input
             styleName="input"

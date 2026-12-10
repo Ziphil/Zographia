@@ -144,7 +144,7 @@ export const TagInput = createWithRef(
     }, [values, onSet]);
 
     return (
-      <div styleName="root" className={className} ref={refs.setReference} {...data({error})}>
+      <div styleName="root" className={className} ref={refs.setReference} {...data({error, controlGroupItem: true})}>
         <input
           styleName="input"
           autoFocus={autoFocus}

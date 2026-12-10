@@ -51,7 +51,7 @@ export const Select = create(
     }, [controlled, onSet]);
 
     return (
-      <div styleName="root" className={className} ref={refs.setReference} {...data({menuFocus, error})}>
+      <div styleName="root" className={className} ref={refs.setReference} {...data({menuFocus, error, controlGroupItem: true})}>
         <button
           styleName="container"
           type="button"
