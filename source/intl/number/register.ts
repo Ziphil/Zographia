@@ -1,6 +1,15 @@
 //
 
 
+export type NumberFormatData = {
+  radix?: number,
+  numerals?: Array<string>,
+  symbols?: NumberSymbolData,
+  grouping?: NumberGroupingData | null,
+  defaultMaximumFractionLength?: number,
+  formatToParts?: (value: number | bigint, options: NativeNumberFormatOptions) => Array<NativeNumberFormatPart>
+};
+
 export type NumberSymbolData = {
   decimal?: string,
   group?: string,
@@ -16,15 +25,6 @@ export type NumberGroupingData = {
   minimumLength?: number
 };
 
-export type NumberFormatData = {
-  radix?: number,
-  numerals?: Array<string>,
-  symbols?: NumberSymbolData,
-  grouping?: NumberGroupingData | null,
-  defaultMaximumFractionLength?: number,
-  formatToParts?: (value: number | bigint, options: NativeNumberFormatOptions) => Array<NativeNumberFormatPart>
-};
-
 type ResolvedNumberFormatData = {
   radix: bigint,
   numerals: Array<string>,
@@ -37,12 +37,9 @@ type ResolvedNumberFormatData = {
 };
 
 type NumberSignDisplay = "auto" | "never" | "always" | "exceptZero" | "negative";
-
-const NativeNumberFormat = Intl.NumberFormat;
 type NativeNumberFormatPart = Intl.NumberFormatPart;
 type NativeNumberFormatOptions = Intl.NumberFormatOptions;
-
-const numberFormatDatas = new Map<string, NumberFormatData>();
+type NativeResolvedNumberFormatOptions = Intl.ResolvedNumberFormatOptions;
 
 const DEFAULT_NUMERALS = "0123456789".split("");
 const DEFAULT_SYMBOLS = {decimal: ".", group: ",", minus: "-", plus: "+", infinity: "∞", nan: "NaN"} as Required<NumberSymbolData>;
@@ -56,6 +53,31 @@ const UNSUPPORTED_OPTION_NAMES = ["currency", "unit", "minimumSignificantDigits"
 export function registerNumberFormat(locale: string, data: NumberFormatData): void {
   validateNumberFormatData(locale, data);
   numberFormatDatas.set(locale, data);
+}
+
+type NumberFormatGlobalState = [
+  typeof Intl.NumberFormat,
+  numberFormatDatas: Map<string, NumberFormatData>
+];
+
+const GLOBAL_STATE_KEY = Symbol.for("zographia.intl.numberFormat");
+
+const globalState = getGlobalState();
+const numberFormatDatas = globalState[1];
+const NativeNumberFormat = globalState[0];
+
+/** `Intl.NumberFormat` を重ねてラップしないように、差し替える前のネイティブの `Intl.NumberFormat` と登録データは `globalThis` に 1 度だけ保存して共有します。
+ * HMR などでこのモジュールが再実行されたり、ライブラリが複数読み込まれたりしても、問題ないようにする目的です。 */
+function getGlobalState(): NumberFormatGlobalState {
+  const globalObject = globalThis as unknown as Record<symbol, NumberFormatGlobalState | undefined>;
+  const existingState = globalObject[GLOBAL_STATE_KEY];
+  if (existingState !== undefined) {
+    return existingState;
+  } else {
+    const state = [Intl.NumberFormat, new Map()] as NumberFormatGlobalState;
+    globalObject[GLOBAL_STATE_KEY] = state;
+    return state;
+  }
 }
 
 
@@ -85,7 +107,7 @@ class RegisteredNumberFormat extends NativeNumberFormat {
     }
   }
 
-  public override formatToParts(value: number | bigint): Array<Intl.NumberFormatPart> {
+  public override formatToParts(value: number | bigint): Array<NativeNumberFormatPart> {
     if (this.#data !== undefined) {
       if (this.#data.formatToParts !== undefined) {
         return this.#data.formatToParts(value, this.#options);
@@ -97,7 +119,7 @@ class RegisteredNumberFormat extends NativeNumberFormat {
     }
   }
 
-  public override resolvedOptions(): Intl.ResolvedNumberFormatOptions {
+  public override resolvedOptions(): NativeResolvedNumberFormatOptions {
     const nativeOptions = super.resolvedOptions();
     if (this.#locale !== undefined && this.#resolvedData !== undefined) {
       return {
@@ -194,7 +216,7 @@ function resolveGrouping(grouping: NumberGroupingData | null | undefined, useGro
   }
 }
 
-function formatToPartsByData(value: number | bigint, data: ResolvedNumberFormatData): Array<Intl.NumberFormatPart> {
+function formatToPartsByData(value: number | bigint, data: ResolvedNumberFormatData): Array<NativeNumberFormatPart> {
   const isNegative = (typeof value === "bigint") ? value < 0n : (value < 0 || Object.is(value, -0));
   if (typeof value === "number" && Number.isNaN(value)) {
     return [{type: "nan", value: data.symbols.nan}];
@@ -209,13 +231,13 @@ function formatToPartsByData(value: number | bigint, data: ResolvedNumberFormatD
       ...((fractionDigits.length > 0) ? [
         {type: "decimal", value: data.symbols.decimal},
         {type: "fraction", value: fractionDigits.map((digit) => data.numerals[digit]).join("")}
-      ] satisfies Array<Intl.NumberFormatPart> : [])
+      ] satisfies Array<NativeNumberFormatPart> : [])
     ];
     return parts;
   }
 }
 
-function getSignParts(isNegative: boolean, isZero: boolean, data: ResolvedNumberFormatData): Array<Intl.NumberFormatPart> {
+function getSignParts(isNegative: boolean, isZero: boolean, data: ResolvedNumberFormatData): Array<NativeNumberFormatPart> {
   const signDisplay = data.signDisplay;
   const showsMinus = isNegative && (signDisplay === "auto" || signDisplay === "always" || (!isZero && (signDisplay === "exceptZero" || signDisplay === "negative")));
   const showsPlus = !isNegative && (signDisplay === "always" || (!isZero && signDisplay === "exceptZero"));
@@ -228,7 +250,7 @@ function getSignParts(isNegative: boolean, isZero: boolean, data: ResolvedNumber
   }
 }
 
-function getIntegerParts(integerDigits: Array<number>, data: ResolvedNumberFormatData): Array<Intl.NumberFormatPart> {
+function getIntegerParts(integerDigits: Array<number>, data: ResolvedNumberFormatData): Array<NativeNumberFormatPart> {
   const numerals = integerDigits.map((digit) => data.numerals[digit]);
   const grouping = data.grouping;
   if (grouping !== null && numerals.length >= grouping.primaryLength + grouping.minimumLength) {
@@ -239,8 +261,8 @@ function getIntegerParts(integerDigits: Array<number>, data: ResolvedNumberForma
       restNumerals = restNumerals.slice(0, -grouping.secondaryLength);
     }
     const parts = groups.flatMap((group, index) => [
-      ...((index > 0) ? [{type: "group", value: data.symbols.group}] satisfies Array<Intl.NumberFormatPart> : []),
-      {type: "integer", value: group.join("")} satisfies Intl.NumberFormatPart
+      ...((index > 0) ? [{type: "group", value: data.symbols.group}] satisfies Array<NativeNumberFormatPart> : []),
+      {type: "integer", value: group.join("")} satisfies NativeNumberFormatPart
     ]);
     return parts;
   } else {
