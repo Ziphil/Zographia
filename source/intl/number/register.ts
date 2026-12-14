@@ -45,7 +45,7 @@ type NativeResolvedNumberFormatOptions = Intl.ResolvedNumberFormatOptions;
 const UNSUPPORTED_OPTION_NAMES = ["currency", "unit", "minimumSignificantDigits", "maximumSignificantDigits"] as const;
 
 /** 標準で対応していないロケールの数値のフォーマット方法を登録します。
- * 登録したロケールでは、`Intl.NumberFormat` (と、それを利用する `intl.formatNumber` やメッセージ内の `{count, number}`) がこの設定に従ってフォーマットするようになります。
+ * 登録したロケールでは、`Intl.NumberFormat` (これを利用する `intl.formatNumber` やメッセージ内の `{count, number}` を含む) がこの設定に従ってフォーマットするようになります。
  * 現状、`style` が `"decimal"` で `notation` が `"standard"` の場合にのみ対応しています。 */
 export function registerNumberFormat(locale: string, data: NumberFormatData): void {
   validateNumberFormatData(locale, data);
