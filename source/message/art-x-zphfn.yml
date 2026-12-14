@@ -10,4 +10,4 @@ common:
   negativeInfinity: "−∞"
 
 test:
-  plural: "{value, plural, few {ифурашше #еве} other {ифурашше #ове}}"
+  plural: "ифурашше {value, number} евот"
