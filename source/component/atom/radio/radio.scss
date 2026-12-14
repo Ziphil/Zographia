@@ -4,7 +4,7 @@
 
 
 .root {
-  --icon-color: #{leveled-color("scheme", "text-solid")};
+  --icon-color: #{single-color("surface-control")};
   --background-color: #{single-color("surface-control")};
   --checked-background-color: #{leveled-color("scheme", "surface-solid")};
   --checked-border-color: #{leveled-color("scheme", "border-solid")};

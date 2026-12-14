@@ -4,8 +4,8 @@
 
 
 .root {
-  --icon-color: #{leveled-color("scheme", "text-solid")};
-  --indeterminate-icon-color: #{leveled-color("scheme", "text-light")};
+  --icon-color: #{single-color("surface-control")};
+  --indeterminate-icon-color: #{leveled-color("scheme", "surface-solid")};
   --background-color: #{single-color("surface-control")};
   --checked-background-color: #{leveled-color("scheme", "surface-solid")};
   --checked-border-color: #{leveled-color("scheme", "border-solid")};

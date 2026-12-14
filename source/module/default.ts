@@ -19,7 +19,7 @@ export const DEFAULT_COLOR_DEFINITIONS = {
   white: createColor("white"),
   black: createColor("oklch(20% 2% 58)"),
   textLight: createColor("oklch(22% 5% 58)"),
-  textDark: createColor("oklch(99% 2% 58)"),
+  textDark: createColor("oklch(88% 2% 58)"),
   backgroundLight: createColor("oklch(99% 0% 58)"),
   stainLight: createColor("oklch(63% 18% 58)"),
   backgroundDark: createColor("oklch(25% 2% 58)"),
