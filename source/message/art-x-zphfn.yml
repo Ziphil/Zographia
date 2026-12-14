@@ -1,0 +1,13 @@
+common:
+  dateFormat: 
+    datetime: "DD/MMM/YYYY HH:mm"
+    date: "DD/MMM/YYYY"
+    shortDate: "DD/MMM"
+    time: "HH:mm"
+  dateUndefined: "?"
+  numberUndefined: "?"
+  negative: "−{value}"
+  negativeInfinity: "−∞"
+
+test:
+  plural: "{value, plural, few {ифурашше #еве} other {ифурашше #ове}}"
