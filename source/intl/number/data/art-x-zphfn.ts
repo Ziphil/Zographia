@@ -10,9 +10,14 @@ registerNumberFormat("art-x-zphfn", {
     decimal: "·",
     group: " ",
     minus: "−",
-    plus: "+"
+    plus: "+",
+    infinity: "∞",
+    nan: "NaN"
   },
   grouping: {
-    primaryLength: 3
-  }
+    primaryLength: 3,
+    secondaryLength: 3,
+    minimumLength: 1
+  },
+  defaultMaximumFractionLength: 3
 });

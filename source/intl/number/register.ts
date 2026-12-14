@@ -1,35 +1,36 @@
 //
 
 
-export type NumberFormatData = {
-  radix?: number,
-  numerals?: Array<string>,
-  symbols?: NumberSymbolData,
-  grouping?: NumberGroupingData | null,
-  defaultMaximumFractionLength?: number,
-  formatToParts?: (value: number | bigint, options: NativeNumberFormatOptions) => Array<NativeNumberFormatPart>
-};
+export type NumberFormatData = PositionalNumberFormatData | CustomNumberFormatFunction;
 
+export type PositionalNumberFormatData = {
+  radix: number,
+  numerals: Array<string>,
+  symbols: NumberSymbolData,
+  grouping: NumberGroupingData | null,
+  defaultMaximumFractionLength: number
+};
 export type NumberSymbolData = {
-  decimal?: string,
-  group?: string,
-  minus?: string,
-  plus?: string,
-  infinity?: string,
-  nan?: string
+  decimal: string,
+  group: string,
+  minus: string,
+  plus: string,
+  infinity: string,
+  nan: string
 };
-
 export type NumberGroupingData = {
   primaryLength: number,
-  secondaryLength?: number,
-  minimumLength?: number
+  secondaryLength: number,
+  minimumLength: number
 };
+
+export type CustomNumberFormatFunction = (value: number | bigint, options: NativeNumberFormatOptions) => Array<NativeNumberFormatPart>;
 
 type ResolvedNumberFormatData = {
   radix: bigint,
   numerals: Array<string>,
-  symbols: Required<NumberSymbolData>,
-  grouping: Required<NumberGroupingData> | null,
+  symbols: NumberSymbolData,
+  grouping: NumberGroupingData | null,
   minimumIntegerLength: number,
   minimumFractionLength: number,
   maximumFractionLength: number,
@@ -41,10 +42,6 @@ type NativeNumberFormatPart = Intl.NumberFormatPart;
 type NativeNumberFormatOptions = Intl.NumberFormatOptions;
 type NativeResolvedNumberFormatOptions = Intl.ResolvedNumberFormatOptions;
 
-const DEFAULT_NUMERALS = "0123456789".split("");
-const DEFAULT_SYMBOLS = {decimal: ".", group: ",", minus: "-", plus: "+", infinity: "∞", nan: "NaN"} as Required<NumberSymbolData>;
-const DEFAULT_GROUPING = {primaryLength: 3} as NumberGroupingData;
-const DEFAULT_MAXIMUM_FRACTION_LENGTH = 3;
 const UNSUPPORTED_OPTION_NAMES = ["currency", "unit", "minimumSignificantDigits", "maximumSignificantDigits"] as const;
 
 /** 標準で対応していないロケールの数値のフォーマット方法を登録します。
@@ -95,7 +92,7 @@ class RegisteredNumberFormat extends NativeNumberFormat {
     this.#locale = locale;
     this.#options = {...options};
     this.#data = data;
-    this.#resolvedData = (locale !== undefined && data !== undefined && data.formatToParts === undefined) ? resolveNumberFormatData(locale, data, this.#options) : undefined;
+    this.#resolvedData = (locale !== undefined && data !== undefined && typeof data === "object") ? resolveNumberFormatData(locale, data, this.#options) : undefined;
     this.format = this.format.bind(this);
   }
 
@@ -108,11 +105,12 @@ class RegisteredNumberFormat extends NativeNumberFormat {
   }
 
   public override formatToParts(value: number | bigint): Array<NativeNumberFormatPart> {
-    if (this.#data !== undefined) {
-      if (this.#data.formatToParts !== undefined) {
-        return this.#data.formatToParts(value, this.#options);
-      } else {
+    const data = this.#data;
+    if (data !== undefined) {
+      if (typeof data === "object") {
         return formatToPartsByData(value, this.#resolvedData!);
+      } else {
+        return data(value, this.#options);
       }
     } else {
       return super.formatToParts(value);
@@ -146,17 +144,18 @@ class RegisteredNumberFormat extends NativeNumberFormat {
 
 
 function validateNumberFormatData(locale: string, data: NumberFormatData): void {
-  const radix = data.radix ?? 10;
-  if (!Number.isInteger(radix) || radix < 2) {
-    throw new RangeError(`Invalid radix for locale "${locale}": ${radix}`);
-  }
-  if (data.numerals !== undefined ? data.numerals.length !== radix : radix !== 10) {
-    throw new RangeError(`Number of numerals for locale "${locale}" must be equal to the radix ${radix}`);
-  }
-  if (data.grouping !== undefined && data.grouping !== null) {
-    const lengths = [data.grouping.primaryLength, data.grouping.secondaryLength ?? 1, data.grouping.minimumLength ?? 1];
-    if (lengths.some((length) => !Number.isInteger(length) || length < 1)) {
-      throw new RangeError(`Invalid grouping for locale "${locale}"`);
+  if (typeof data === "object") {
+    if (!Number.isInteger(data.radix) || data.radix < 2) {
+      throw new RangeError(`Invalid radix for locale "${locale}": ${data.radix}`);
+    }
+    if (data.numerals.length !== data.radix) {
+      throw new RangeError(`Number of numerals for locale "${locale}" must be equal to the radix ${data.radix}`);
+    }
+    if (data.grouping !== null) {
+      const lengths = [data.grouping.primaryLength, data.grouping.secondaryLength, data.grouping.minimumLength];
+      if (lengths.some((length) => !Number.isInteger(length) || length < 1)) {
+        throw new RangeError(`Invalid grouping for locale "${locale}"`);
+      }
     }
   }
 }
@@ -178,18 +177,18 @@ function getCandidateLocales(locale: string): Array<string> {
   return candidateLocales;
 }
 
-function resolveNumberFormatData(locale: string, data: NumberFormatData, options: NativeNumberFormatOptions): ResolvedNumberFormatData {
+function resolveNumberFormatData(locale: string, data: PositionalNumberFormatData, options: NativeNumberFormatOptions): ResolvedNumberFormatData {
   const style = options.style ?? "decimal";
   const notation = options.notation ?? "standard";
   const unsupportedOptionName = UNSUPPORTED_OPTION_NAMES.find((name) => options[name] !== undefined);
   if (style === "decimal" && notation === "standard" && unsupportedOptionName === undefined) {
     const minimumFractionLength = options.minimumFractionDigits ?? 0;
-    const maximumFractionLength = options.maximumFractionDigits ?? Math.max(minimumFractionLength, data.defaultMaximumFractionLength ?? DEFAULT_MAXIMUM_FRACTION_LENGTH);
+    const maximumFractionLength = options.maximumFractionDigits ?? Math.max(minimumFractionLength, data.defaultMaximumFractionLength);
     const grouping = resolveGrouping(data.grouping, options.useGrouping as boolean | string | undefined);
     return {
-      radix: BigInt(data.radix ?? 10),
-      numerals: data.numerals ?? DEFAULT_NUMERALS,
-      symbols: {...DEFAULT_SYMBOLS, ...data.symbols},
+      radix: BigInt(data.radix),
+      numerals: data.numerals,
+      symbols: data.symbols,
       grouping,
       minimumIntegerLength: options.minimumIntegerDigits ?? 1,
       minimumFractionLength,
@@ -202,15 +201,10 @@ function resolveNumberFormatData(locale: string, data: NumberFormatData, options
   }
 }
 
-function resolveGrouping(grouping: NumberGroupingData | null | undefined, useGrouping: boolean | string | undefined): Required<NumberGroupingData> | null {
-  const baseGrouping = (grouping === undefined) ? DEFAULT_GROUPING : grouping;
-  if (baseGrouping !== null && useGrouping !== false) {
-    const minimumLength = (useGrouping === "always") ? 1 : (useGrouping === "min2") ? Math.max(2, baseGrouping.minimumLength ?? 1) : (baseGrouping.minimumLength ?? 1);
-    return {
-      primaryLength: baseGrouping.primaryLength,
-      secondaryLength: baseGrouping.secondaryLength ?? baseGrouping.primaryLength,
-      minimumLength
-    };
+function resolveGrouping(grouping: NumberGroupingData | null, useGrouping: boolean | string | undefined): NumberGroupingData | null {
+  if (grouping !== null && useGrouping !== false) {
+    const minimumLength = (useGrouping === "always") ? 1 : (useGrouping === "min2") ? Math.max(2, grouping.minimumLength) : grouping.minimumLength;
+    return {...grouping, minimumLength};
   } else {
     return null;
   }
