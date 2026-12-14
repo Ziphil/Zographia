@@ -9,5 +9,16 @@ common:
   negative: "−{value}"
   negativeInfinity: "−∞"
 
+alert:
+  close: "Газзунло"
+dialog:
+  close: "Газзунло"
+pagination:
+  first: "Леситте лецинат"
+  previous: "Леситте леничам"
+  next: "Леситте лехида"
+  last: "Леситте легиват"
+  page: "<hidden>Леситте </hidden>{number, number}"
+
 test:
   plural: "ифурашше {value, number} евот"
