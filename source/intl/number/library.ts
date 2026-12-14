@@ -1,5 +1,6 @@
 //
 
+import {findRegisteredLocale} from "/source/util/locale";
 import type {NumberFormatData, NumberGroupingData, NumberSymbolData, PositionalNumberFormatData} from "./register";
 
 
@@ -48,7 +49,7 @@ function getGlobalState(): NumberFormatGlobalState {
 
 /** 指定されたロケールの数値が、`registerNumberFormat` で登録された設定に従ってフォーマットされるかどうかを返します。 */
 export function isNumberFormatRegistered(locale: string): boolean {
-  return findRegisteredLocale(locale) !== undefined;
+  return findRegisteredLocale(locale, numberFormatDatas, NativeNumberFormat) !== undefined;
 }
 
 
@@ -60,7 +61,7 @@ class RegisteredNumberFormat extends NativeNumberFormat {
   readonly #resolvedData: ResolvedNumberFormatData | undefined;
 
   public constructor(locales?: string | Array<string>, options?: NativeNumberFormatOptions) {
-    const locale = findRegisteredLocale(locales);
+    const locale = findRegisteredLocale(locales, numberFormatDatas, NativeNumberFormat);
     const data = (locale !== undefined) ? numberFormatDatas.get(locale) : undefined;
     super((data !== undefined) ? "en" : locales, options);
     this.#locale = locale;
@@ -110,7 +111,7 @@ class RegisteredNumberFormat extends NativeNumberFormat {
 
   public static override supportedLocalesOf(locales: string | Array<string>, options?: NativeNumberFormatOptions): Array<string> {
     const requestedLocales = (typeof locales === "string") ? [locales] : locales;
-    const supportedLocales = requestedLocales.filter((locale) => findRegisteredLocale(locale) !== undefined || NativeNumberFormat.supportedLocalesOf(locale, options).length > 0);
+    const supportedLocales = requestedLocales.filter((locale) => findRegisteredLocale(locale, numberFormatDatas, NativeNumberFormat) !== undefined || NativeNumberFormat.supportedLocalesOf(locale, options).length > 0);
     return supportedLocales;
   }
 
@@ -132,23 +133,6 @@ export function validateNumberFormatData(locale: string, data: NumberFormatData)
       }
     }
   }
-}
-
-function findRegisteredLocale(locales: string | Array<string> | undefined): string | undefined {
-  const requestedLocales = (locales === undefined) ? [] : (typeof locales === "string") ? [locales] : locales;
-  const matches = requestedLocales.map((requestedLocale) => ({
-    registeredLocale: getCandidateLocales(requestedLocale).find((candidateLocale) => numberFormatDatas.has(candidateLocale)),
-    nativeSupported: NativeNumberFormat.supportedLocalesOf(requestedLocale).length > 0
-  }));
-  const firstMatch = matches.find((match) => match.registeredLocale !== undefined || match.nativeSupported);
-  return firstMatch?.registeredLocale;
-}
-
-/** `"isv-Latn-XX"` に対して `["isv-Latn-XX", "isv-Latn", "isv"]` のように、サブタグを末尾から順に削ったロケールの一覧を返します。 */
-function getCandidateLocales(locale: string): Array<string> {
-  const subtags = locale.split("-");
-  const candidateLocales = subtags.map((subtag, index) => subtags.slice(0, subtags.length - index).join("-"));
-  return candidateLocales;
 }
 
 function resolveNumberFormatData(locale: string, data: PositionalNumberFormatData, options: NativeNumberFormatOptions): ResolvedNumberFormatData {

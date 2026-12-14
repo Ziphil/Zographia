@@ -1,6 +1,6 @@
 //
 
-import "@formatjs/intl-pluralrules/polyfill-force.js";
+import {pluralRuleDatas, validatePluralRuleData} from "./library";
 
 
 export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other";
@@ -11,14 +11,10 @@ export type PluralRuleData = {
   select: (number: number, ordinal: boolean) => PluralCategory
 };
 
+/** 標準で対応していないロケールの複数形の規則を登録します。
+ * 登録したロケールでは、`Intl.PluralRules` (これを利用するメッセージ内の `{count, plural, ...}` を含む) がこの規則に従うようになります。
+ * 登録していないロケールは、ブラウザのネイティブの実装がそのまま使われます。 */
 export function registerPluralRule(locale: string, data: PluralRuleData): void {
-  const polyfill = Intl?.["PluralRules"] as any;
-  if (polyfill && typeof polyfill["__addLocaleData"] === "function") {
-    polyfill["__addLocaleData"]({
-      data: {categories: data.categories, fn: data.select},
-      locale
-    });
-  } else {
-    throw new Error("PluralRules polyfill is not loaded");
-  }
+  validatePluralRuleData(locale, data);
+  pluralRuleDatas.set(locale, data);
 }
