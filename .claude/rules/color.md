@@ -10,10 +10,11 @@
   - 例: `single-color("surface-panel")`, `single-color("text-muted")`
 - **スキームに依存する色** — `leveled-color("scheme", "名前")` で参照
   - 例: `leveled-color("scheme", "surface-solid")`
-  - `data-scheme` 属性が付いた要素の中ではそのスキームに応じた色になる
-- **特定のスキームの色** — `leveled-color("primary", "名前")` などで参照
-  - 例: `leveled-color("primary", "text-heading")`, `leveled-color("secondary", "text-heading")`
-  - 詳しくは「色相が固定された色」を参照
+  - `data-scheme` 属性が付いた要素の中ではそのスキームに応じた色になる。
+  - 同じ名前で特定のスキームの色も定義されていて、`leveled-color("primary", "名前")` などで参照できる。
+    - 例: `leveled-color("primary", "text-heading")`, `leveled-color("red", "surface-solid")`
+    - `data-scheme` 属性を書かずに、特定のスキームの色を直接使いたいときに使える。
+    - 使えるスキームは `semantic.scss` の `$schemes` に挙げたもの (`primary`, `secondary`, `red`, `gray`) だけで、それ以外 (`leveled-color("blue", "surface-solid")` 等) は存在しない変数になるので使わない。
 
 CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現なので、コンポーネントから直接書かないでください。
 また、セマンティックカラーはテーマに応じて値が切り替わるので、コンポーネント側で `@include theme("light")` などを使って色を出し分ける必要はありません。
@@ -24,8 +25,21 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 既存のセマンティックカラーで表せない用途が出てきたら、新しい名前を追加します。
 
 1. `semantic.scss` の該当するカテゴリーのコメントの下に定義を追加する。
+   - ライトテーマとダークテーマの両方のブロックに追加する。
+   - CSS 変数を直接書かず、`define-single-color`, `define-leveled-color` mixin を使う。
+   - スキームに依存する色は、そのカテゴリーの `@each $scheme in $schemes` のループの中に追加し、スキームの指定には `"scheme"` ではなく `$scheme` を使う。
+     これで `scheme` スキームと `$schemes` に挙げた各スキームの色がまとめて定義される。
+     ```scss
+       // スキームに依存しない色 (single-color("surface-panel") で参照)
+       @include define-single-color("surface-panel", single-color("white"));
+       // スキームに依存する色 (leveled-color("scheme", "surface-solid") や leveled-color("primary", "surface-solid") などで参照)
+       @each $scheme in $schemes {
+         @include define-leveled-color($scheme, "surface-solid", leveled-color($scheme, 5));
+       }
+     ```
 2. `source/story/document/design/semantic.tsx` の `DESCRIPTIONS` に意味を追記する。
-   - キーは CSS 変数名から `--zog-color-` を除いたもの (例: `surface-panel`, `scheme-surface-solid`, `primary-text-heading`)。
+   - キーは CSS 変数名から `--zog-color-` を除いたもの (例: `surface-panel`, `scheme-surface-solid`)。
+   - スキームに依存する色は `scheme-` で始まるキーだけを書けばよい。Storybook の一覧では、各スキームの色が `scheme` の行にまとめて表示される。
    - 書き忘れると、Storybook の一覧に「説明なし」と表示される。
    - 新しい部位やカテゴリーを作った場合は、同ファイルの `SEMANTIC_COLOR_PARTS` と `getCategory` も更新する。
 
@@ -65,12 +79,11 @@ CSS 変数名 (`--zog-color-…`, `--zog-color-scheme-…`) は内部表現な�
 - 例: `border-control-focus` — `primary-5`
 - 例: `text-error` — `red-5`
 
-ただし、同じ用途で色相だけが違う版があるときは、色相をスキームとして表し、`--zog-color-(スキーム)-(名前)` として定義します。
-これは `leveled-color("primary", "名前")` などで参照でき、「primary スキームの "名前" という用途の色」という意味になります。
+ただし、同じ用途で色相だけが違う版があるときは、スキームに依存する色として定義し、使う側で `leveled-color("primary", "名前")` などのようにスキームを指定して参照します。
+これは「primary スキームの "名前" という用途の色」という意味になります。
 この場合も `-secondary` のような接尾辞で色相を表すことはしません。
 
 - 例: `leveled-color("primary", "text-heading")`, `leveled-color("secondary", "text-heading")` — 色相だけが違う見出しの色
-  - 定義していないスキーム (`leveled-color("red", "text-heading")` 等) は存在しない変数になるので使わない
 
 ### 接尾辞
 エラー時の色は、末尾に `-error` を付けた別名にしてください。

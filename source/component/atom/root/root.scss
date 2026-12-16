@@ -25,14 +25,17 @@ body * {
   scrollbar-width: thin;
 }
 
+$levels: "0", "1", "2", "3", "4", "5", "6", "7", "8", "9";
+$schemes: "primary", "secondary", "blue", "red", "green", "yellow", "purple", "cyan", "orange", "gray";
+
 body {
-  @each $level in "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" {
+  @each $level in $levels {
     --zog-color-scheme-#{$level}: #{leveled-color("primary", $level)};
   }
 }
-@each $scheme in "primary", "secondary", "blue", "red", "green", "yellow", "purple", "cyan", "orange", "gray" {
+@each $scheme in $schemes {
   body *[data-scheme="#{$scheme}"] {
-    @each $level in "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" {
+    @each $level in $levels {
       --zog-color-scheme-#{$level}: #{leveled-color($scheme, $level)};
     }
   }

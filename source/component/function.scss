@@ -56,6 +56,14 @@
 }
 
 
+@mixin define-single-color($name, $color) {
+  #{"--zog-color-" + $name}: #{$color};
+}
+
+@mixin define-leveled-color($scheme, $name, $color) {
+  #{"--zog-color-" + $scheme + "-" + $name}: #{$color};
+}
+
 @mixin theme($theme) {
   html[data-theme="#{$theme}"] & {
     @content;
