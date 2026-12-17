@@ -24,8 +24,8 @@ export function useTrans(scope?: string): TransCallbacks {
       return intl.formatMessage({id: "common.dateUndefined"});
     }
   }, [intl]);
-  const transNumber = useCallback(function (number: number | null | undefined, digit?: number): string {
-    const options = {minimumFractionDigits: digit, maximumFractionDigits: digit};
+  const transNumber = useCallback(function (number: number | null | undefined, fractionLength?: number): string {
+    const options = {minimumFractionDigits: fractionLength, maximumFractionDigits: fractionLength};
     if (number !== null && number !== undefined) {
       return intl.formatNumber(number, options);
     } else {

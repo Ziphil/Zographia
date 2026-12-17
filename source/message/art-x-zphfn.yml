@@ -1,0 +1,24 @@
+common:
+  dateFormat: 
+    datetime: "DD/MMM/YYYY HH:mm"
+    date: "DD/MMM/YYYY"
+    shortDate: "DD/MMM"
+    time: "HH:mm"
+  dateUndefined: "?"
+  numberUndefined: "?"
+  negative: "−{value}"
+  negativeInfinity: "−∞"
+
+alert:
+  close: "Газзунло"
+dialog:
+  close: "Газзунло"
+pagination:
+  first: "Леситте лецинат"
+  previous: "Леситте леничам"
+  next: "Леситте лехида"
+  last: "Леситте легиват"
+  page: "<hidden>Леситте </hidden>{number, number}"
+
+test:
+  plural: "ифурашше {value, number} евот"

@@ -25,7 +25,7 @@
 **Font Awesome Pro が必要**。
 インストールにはリポジトリトップの `.npmrc` に Font Awesome のトークン設定が必要 (詳細は README.md)。
 
-Node のバージョンは Volta で 20.18.0 に固定。
+Node のバージョンは Volta で 22.23.5 に固定。
 
 ## ディレクトリ構成
 - **`source/component/`** — UI。粒度別に分類される。

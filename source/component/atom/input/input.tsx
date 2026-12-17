@@ -121,7 +121,7 @@ export const Input = createWithRef(
     }, [suggestionSpecs, activeIndex, updateValue, setOpen, setActiveIndex]);
 
     return (
-      <div styleName="root" className={className} ref={refs.setReference} {...data({disabled, error})}>
+      <div styleName="root" className={className} ref={refs.setReference} {...data({disabled, error, controlGroupItem: true})}>
         <input
           styleName="input"
           value={value}

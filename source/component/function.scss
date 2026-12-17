@@ -56,6 +56,14 @@
 }
 
 
+@mixin define-single-color($name, $color) {
+  #{"--zog-color-" + $name}: #{$color};
+}
+
+@mixin define-leveled-color($scheme, $name, $color) {
+  #{"--zog-color-" + $scheme + "-" + $name}: #{$color};
+}
+
 @mixin theme($theme) {
   html[data-theme="#{$theme}"] & {
     @content;
@@ -121,20 +129,12 @@
   --left-border-radius: #{border-radius("normal")};
   --right-border-radius: #{border-radius("normal")};
   --right-border-width: #{zx(1)};
-  :global(.control-group) >& {
-    &:first-child {
-      --left-border-radius: #{border-radius("normal")};
-    }
-    &:not(:first-child) {
-      --left-border-radius: #{zu(0)};
-    }
-    &:last-child {
-      --right-border-radius: #{border-radius("normal")};
-    }
-    &:not(:last-child) {
-      --right-border-radius: #{zu(0)};
-      --right-border-width: #{zx(0)};
-    }
+  :global(.control-group) >[data-control-group-item] ~& {
+    --left-border-radius: #{zu(0)};
+  }
+  :global(.control-group) >&:has(~ [data-control-group-item]) {
+    --right-border-radius: #{zu(0)};
+    --right-border-width: #{zx(0)};
   }
 }
 

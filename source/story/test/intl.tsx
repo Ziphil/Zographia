@@ -78,3 +78,29 @@ export const date = {
     );
   }
 } as Story;
+export const number = {
+  ...template,
+  name: "数値",
+  render: () => {
+    const {transNumber} = useTrans("test");
+    return (
+      <MultiLineText>
+        <div>{transNumber(0)}</div>
+        <div>{transNumber(1)}</div>
+        <div>{transNumber(10)}</div>
+        <div>{transNumber(11)}</div>
+        <div>{transNumber(12)}</div>
+        <div>{transNumber(144)}</div>
+        <div>{transNumber(1728)}</div>
+        <div>{transNumber(12345)}</div>
+        <div>{transNumber(1000000)}</div>
+        <div>{transNumber(-23)}</div>
+        <div>{transNumber(0.5)}</div>
+        <div>{transNumber(1 / 3)}</div>
+        <div>{transNumber(3.14159)}</div>
+        <div>{transNumber(10.75, 2)}</div>
+        <div>{transNumber(-1234.5678, 1)}</div>
+      </MultiLineText>
+    );
+  }
+} as Story;

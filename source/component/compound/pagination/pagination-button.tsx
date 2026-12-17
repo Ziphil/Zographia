@@ -42,7 +42,7 @@ export const PaginationButton = create(
         {(numeric) ? (
           transNode("page", {
             number: page + 1,
-            hidden: (child) => <VisuallyHidden>{child}</VisuallyHidden>
+            hidden: (child) => <VisuallyHidden key="hidden">{child}</VisuallyHidden>
           })
         ) : (
           <FontAwesomeIcon icon={page === "previous" ? faArrowLeft : faArrowRight}/>

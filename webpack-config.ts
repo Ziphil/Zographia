@@ -43,7 +43,7 @@ const config = {
           },
           {
             loader: "css-loader",
-            options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]"}, url: false}
+            options: {modules: {localIdentName: "[name]_[local]_[hash:base64:5]", namedExport: false, exportLocalsConvention: "as-is"}, url: false}
           },
           {
             loader: "./loader/convert-unit.ts"

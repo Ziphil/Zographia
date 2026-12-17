@@ -10,5 +10,6 @@ export const builtinMessageInventory = {
   ["en"]: require("./en.yml"),
   ["eo"]: require("./eo.yml"),
   ["isv-Cyrl"]: require("./isv.yml"),
-  ["isv-Latn"]: convertMessages(require("./isv.yml"), convertInterslavicCyrillicToLatin)
+  ["isv-Latn"]: convertMessages(require("./isv.yml"), convertInterslavicCyrillicToLatin),
+  ["art-x-zphfn"]: require("./art-x-zphfn.yml")
 } as MessageInventory;

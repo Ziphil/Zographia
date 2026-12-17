@@ -42,9 +42,12 @@ export const preview = {
       ),
     }
   },
+  initialGlobals: {
+    locale: "ja",
+    theme: "light"
+  },
   globalTypes: {
     locale: {
-      defaultValue: "ja",
       toolbar: {
         title: "Locale",
         icon: "globe",
@@ -53,13 +56,13 @@ export const preview = {
           {value: "en", title: "English", right: "en"},
           {value: "eo", title: "Esperanto", right: "eo"},
           {value: "isv-Cyrl", title: "Меҗусловјанскы", right: "isv-Cyrl"},
-          {value: "isv-Latn", title: "Meǆuslovjansky", right: "isv-Latn"}
+          {value: "isv-Latn", title: "Meǆuslovjansky", right: "isv-Latn"},
+          {value: "art-x-zphfn", title: "Лефиннеорашше", right: "art-x-zphfn"}
         ],
         dynamicTitle: true
       },
     },
     theme: {
-      defaultValue: "light",
       toolbar: {
         title: "Theme",
         icon: "paintbrush",

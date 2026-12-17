@@ -78,7 +78,7 @@ export const PasswordInput = createWithRef(
     }, [type, reveal, onRevealSet]);
 
     return (
-      <div styleName="root" className={className} {...data({error})}>
+      <div styleName="root" className={className} {...data({error, controlGroupItem: true})}>
         <input
           styleName="input"
           ref={ref}

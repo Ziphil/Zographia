@@ -24,9 +24,8 @@ const DESCRIPTIONS = {
   "text-error-hover": "",
   "text-overlay": "暗幕の上に置く文字やアイコン。",
   "text-overlay-hover": "",
-  "primary-text-heading": "primary の色相で表示する見出し。",
-  "secondary-text-heading": "secondary の色相で表示する見出し。",
   "scheme-text": "スキームの色で表示する文字やアイコン。",
+  "scheme-text-heading": "スキームの色で表示する見出し。主に `primary` と `secondary` で使う。",
   "scheme-text-solid": "solid バリアント上に置く文字。",
   "scheme-text-light": "light バリアント上に置く文字。白い面の上に置くスキームの色の文字やアイコンにも使う。",
   "scheme-text-light-hover": "",
@@ -71,9 +70,8 @@ type SemanticColorCategory = (typeof SEMANTIC_COLOR_CATEGORIES)[number];
 const SEMANTIC_COLOR_PARTS = ["background", "overlay", "surface", "text", "border", "scrollbar", "shadow", "shade", "stain", "ring"] as Array<string>;
 
 type SemanticColorSpec = {
-  name: string,
-  scheme: string | null,
   bareName: string,
+  schemes: Array<string> | null,
   category: SemanticColorCategory
 };
 
@@ -102,7 +100,7 @@ export const SemanticColorTable = function ({
               </tr>
             </thead>
             <tbody>
-              {specs.filter((spec) => spec.category === category).map((spec) => <SemanticColorRow key={spec.name} spec={spec}/>)}
+              {specs.filter((spec) => spec.category === category).map((spec) => <SemanticColorRow key={getSpecKey(spec)} spec={spec}/>)}
             </tbody>
           </table>
         </Fragment>
@@ -119,18 +117,34 @@ const SemanticColorRow = function ({
   spec: SemanticColorSpec
 }): ReactElement {
 
-  const call = (spec.scheme !== null) ? `leveled-color("${spec.scheme}", "${spec.bareName}")` : `single-color("${spec.bareName}")`;
-  const description = DESCRIPTIONS[spec.name];
+  const mainScheme = getMainScheme(spec);
+  const otherSchemes = (spec.schemes !== null) ? spec.schemes.filter((scheme) => scheme !== mainScheme) : [];
+
+  const name = getName(mainScheme, spec.bareName);
+  const call = (mainScheme !== null) ? `leveled-color("${mainScheme}", "${spec.bareName}")` : `single-color("${spec.bareName}")`;
+  const description = DESCRIPTIONS[name];
 
   return (
     <tr>
       <td style={STYLES.cell}>
         <div style={STYLES.swatchBackground}>
-          <div style={{...STYLES.swatch, backgroundColor: `var(--zog-color-${spec.name})`}}/>
+          <div style={{...STYLES.swatch, backgroundColor: `var(--zog-color-${name})`}}/>
         </div>
       </td>
       <td style={STYLES.cell}>
         <code style={STYLES.name}>{call}</code>
+        {(otherSchemes.length > 0) && (
+          <div style={STYLES.otherSchemeList}>
+            {otherSchemes.map((scheme) => (
+              <span key={scheme} style={STYLES.otherScheme}>
+                <span style={STYLES.smallSwatchBackground}>
+                  <span style={{...STYLES.swatch, backgroundColor: `var(--zog-color-${getName(scheme, spec.bareName)})`}}/>
+                </span>
+                <code style={STYLES.code}>{scheme}</code>
+              </span>
+            ))}
+          </div>
+        )}
       </td>
       <td style={STYLES.cell}>
         {(description !== undefined) ? renderDescription(description) : <span style={STYLES.missing}>説明なし</span>}
@@ -152,12 +166,34 @@ function collectSemanticColorSpecs(): Array<SemanticColorSpec> {
       }
     }
   }
-  const specs = Array.from(names).map((name) => {
+  const specMap = new Map<string, SemanticColorSpec>();
+  for (const name of Array.from(names)) {
     const {scheme, bareName} = parseName(name);
-    const category = getCategory(bareName);
-    return {name, scheme, bareName, category};
-  });
+    const key = getSpecKey({bareName, schemes: (scheme !== null) ? [] : null});
+    const spec = specMap.get(key) ?? {bareName, schemes: (scheme !== null) ? [] : null, category: getCategory(bareName)};
+    if (scheme !== null) {
+      spec.schemes?.push(scheme);
+    }
+    specMap.set(key, spec);
+  }
+  const specs = Array.from(specMap.values());
   return specs;
+}
+
+function getSpecKey(spec: Pick<SemanticColorSpec, "bareName" | "schemes">): string {
+  return (spec.schemes !== null) ? `leveled:${spec.bareName}` : `single:${spec.bareName}`;
+}
+
+function getMainScheme(spec: SemanticColorSpec): string | null {
+  if (spec.schemes !== null) {
+    return (spec.schemes.includes("scheme")) ? "scheme" : spec.schemes[0];
+  } else {
+    return null;
+  }
+}
+
+function getName(scheme: string | null, bareName: string): string {
+  return (scheme !== null) ? `${scheme}-${bareName}` : bareName;
 }
 
 function parseName(name: string): {scheme: string | null, bareName: string} {
@@ -244,7 +280,30 @@ const STYLES = {
   },
   swatch: {
     width: "100%",
-    height: "100%"
+    height: "100%",
+    display: "block"
+  },
+  smallSwatchBackground: {
+    width: "16px",
+    height: "16px",
+    borderRadius: "3px",
+    border: "solid 1px hsla(203, 50%, 30%, 0.15)",
+    backgroundImage: "conic-gradient(#DDD 25%, #FFF 0% 50%, #DDD 0% 75%, #FFF 0%)",
+    backgroundSize: "8px 8px",
+    backgroundClip: "content-box",
+    display: "inline-block",
+    overflow: "hidden"
+  },
+  otherSchemeList: {
+    marginBlockStart: "6px",
+    gap: "4px 12px",
+    display: "flex",
+    flexWrap: "wrap"
+  },
+  otherScheme: {
+    columnGap: "4px",
+    display: "inline-flex",
+    alignItems: "center"
   },
   name: {
     fontFamily: "ui-monospace, 'Menlo', 'Monaco', 'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro', 'Droid Sans Mono', 'Courier New', monospace",
