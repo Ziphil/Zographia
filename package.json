@@ -4,6 +4,10 @@
   "author": "Ziphil",
   "description": "Versatile component library",
   "homepage": "https://github.com/Ziphil/Zographia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ziphil/Zographia.git"
+  },
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
