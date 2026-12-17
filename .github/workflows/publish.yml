@@ -5,10 +5,9 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -17,8 +16,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.x
-      - name: Update npm
-        run: npm install -g npm@latest
       - name: Check version
         run: |
           PACKAGE_VERSION="v$(node -p "require('./package.json').version")"
@@ -27,7 +24,7 @@ jobs:
             exit 1
           fi
       - name: Setup FontAwesome registry
-        uses: healthplace/npmrc-registry-login-action@v1.0
+        uses: healthplace/npmrc-registry-login-action@ce8f579b4800f2eacb3077d11c53a697bf79375f  # v1.0
         with:
           scope: "@fortawesome"
           registry: https://npm.fontawesome.com
@@ -36,5 +33,29 @@ jobs:
         run: npm ci --force
       - name: Build
         run: npm run build
+      - name: Pack
+        run: npm pack
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: "*.tgz"
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Setup Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Update npm
+        run: npm install -g npm@11
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: package
       - name: Publish
-        run: npm publish
+        run: npm publish ./*.tgz --ignore-scripts
